@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 580" width="960" height="580" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5f6368"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c5221f"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b93901"/></marker>
+  </defs>
+  <rect width="960" height="580" rx="16" fill="#ffffff"/>
+  <style>
+    .t{font-size:15px;fill:#1f1f1f}
+    .s{font-size:12.5px;fill:#5f6368}
+    .h{font-size:17px;font-weight:700;fill:#1f1f1f}
+    .red{font-size:13px;fill:#c5221f;font-weight:600}
+    .box{fill:#f6f7f9;stroke:#d5d8dd;stroke-width:1.2}
+    .pill{fill:#ffffff;stroke:#d5d8dd;stroke-width:1.2}
+    .gate{fill:#fff4ec;stroke:#b93901;stroke-width:1.6}
+    .bad{fill:#fdecea;stroke:#e0a39e;stroke-width:1.2}
+  </style>
+
+  <!-- 이전 -->
+  <text x="32" y="40" class="h">이전</text>
+  <text x="80" y="40" class="s">네트워크 경로마다 토큰과 유저 식별자를 각자 읽어 헤더를 만듦</text>
+
+  <rect x="300" y="62" width="380" height="64" rx="10" class="box"/>
+  <text x="490" y="80" class="s" text-anchor="middle">gDB · UserDefaults (각각 따로 저장)</text>
+  <rect x="314" y="88" width="112" height="28" rx="14" class="pill"/><text x="370" y="107" class="s" text-anchor="middle">accessToken</text>
+  <rect x="434" y="88" width="112" height="28" rx="14" class="pill"/><text x="490" y="107" class="s" text-anchor="middle">refreshToken</text>
+  <rect x="554" y="88" width="112" height="28" rx="14" class="pill"/><text x="610" y="107" class="s" text-anchor="middle">userIdentifier</text>
+
+  <rect x="40" y="150" width="210" height="46" rx="10" class="box"/><text x="145" y="178" class="t" text-anchor="middle">Legacy APIClient</text>
+  <rect x="40" y="210" width="210" height="46" rx="10" class="box"/><text x="145" y="238" class="t" text-anchor="middle">Core.Networker</text>
+
+  <path d="M250 165 C 300 150, 320 140, 340 128" fill="none" stroke="#5f6368" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#a)"/>
+  <path d="M250 225 C 310 200, 330 160, 350 128" fill="none" stroke="#5f6368" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#a)"/>
+  <text x="248" y="140" class="s" text-anchor="end">요청마다 따로 읽음</text>
+
+  <rect x="740" y="176" width="180" height="56" rx="10" class="box"/><text x="830" y="200" class="t" text-anchor="middle">서버 AuthService</text><text x="830" y="219" class="s" text-anchor="middle">최종 인가 판단</text>
+  <path d="M250 180 L 738 196" fill="none" stroke="#c5221f" stroke-width="1.6" marker-end="url(#r)"/>
+  <path d="M250 238 L 738 214" fill="none" stroke="#c5221f" stroke-width="1.6" marker-end="url(#r)"/>
+  <text x="420" y="172" class="red">토큰이 비어 있어도 헤더 없이 전송</text>
+  <text x="420" y="262" class="red">유저 식별자만 보고 게스트 토큰으로 유저 API 호출</text>
+  <text x="40" y="282" class="s">토큰 갱신·게스트 전환도 경로마다 따로 처리</text>
+
+  <line x1="32" y1="306" x2="928" y2="306" stroke="#e3e5e8" stroke-width="1"/>
+
+  <!-- 이후 -->
+  <text x="32" y="344" class="h">이후</text>
+  <text x="80" y="344" class="s">요청이 필요한 세션을 선언하고, 두 경로 모두 같은 Gate를 지남</text>
+
+  <rect x="40" y="372" width="200" height="120" rx="10" class="box"/>
+  <text x="140" y="396" class="t" text-anchor="middle">요청 + CredentialIntent</text>
+  <text x="58" y="424" class="s">· legacyPassthrough</text>
+  <text x="58" y="446" class="s">· accessTokenRequired</text>
+  <text x="58" y="468" class="s">· userSessionRequired</text>
+
+  <rect x="290" y="378" width="200" height="44" rx="10" class="box"/><text x="390" y="405" class="t" text-anchor="middle">Legacy APIClient</text>
+  <rect x="290" y="442" width="200" height="44" rx="10" class="box"/><text x="390" y="469" class="t" text-anchor="middle">Core.Networker</text>
+  <path d="M240 420 L 288 400" fill="none" stroke="#5f6368" stroke-width="1.4" marker-end="url(#a)"/>
+  <path d="M240 444 L 288 462" fill="none" stroke="#5f6368" stroke-width="1.4" marker-end="url(#a)"/>
+
+  <rect x="540" y="372" width="230" height="120" rx="12" class="gate"/>
+  <text x="655" y="398" class="t" text-anchor="middle" font-weight="700" fill="#b93901">AuthSessionGate (actor)</text>
+  <text x="556" y="424" class="s">· 세션 상태 판정</text>
+  <text x="556" y="446" class="s">· 토큰 복구는 single-flight로 한 번</text>
+  <text x="556" y="468" class="s">· prepare / 401 이후 recover 분리</text>
+  <path d="M490 400 L 538 414" fill="none" stroke="#b93901" stroke-width="1.6" marker-end="url(#o)"/>
+  <path d="M490 464 L 538 452" fill="none" stroke="#b93901" stroke-width="1.6" marker-end="url(#o)"/>
+
+  <rect x="540" y="520" width="230" height="40" rx="10" class="box"/><text x="655" y="545" class="s" text-anchor="middle">gDB (저장소는 그대로 사용)</text>
+  <path d="M655 494 L 655 518" fill="none" stroke="#5f6368" stroke-width="1.4" marker-start="url(#a)" marker-end="url(#a)"/>
+
+  <rect x="800" y="378" width="130" height="56" rx="10" class="box"/><text x="865" y="402" class="t" text-anchor="middle">서버</text><text x="865" y="421" class="s" text-anchor="middle">헤더 포함 요청만</text>
+  <path d="M770 410 L 798 406" fill="none" stroke="#5f6368" stroke-width="1.6" marker-end="url(#a)"/>
+
+  <rect x="800" y="452" width="130" height="64" rx="10" class="bad"/><text x="865" y="476" class="red" text-anchor="middle">전송 전 차단</text><text x="865" y="495" class="s" text-anchor="middle">로컬 에러</text><text x="865" y="510" class="s" text-anchor="middle">+ Crashlytics</text>
+  <path d="M770 466 L 798 478" fill="none" stroke="#c5221f" stroke-width="1.6" marker-end="url(#r)"/>
+</svg>
