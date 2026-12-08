@@ -5,13 +5,13 @@ export default defineConfig({
   timeout: 30_000,
   retries: 0,
   use: {
-    baseURL: 'http://localhost:3000',
+    baseURL: 'http://localhost:4173',
     screenshot: 'only-on-failure',
   },
   webServer: {
-    command: 'npm run build && npm start -- -p 3000',
-    port: 3000,
-    reuseExistingServer: true,
+    command: 'npm run build && npx --yes serve@14.2.4 out -l 4173',
+    port: 4173,
+    reuseExistingServer: false,
     timeout: 120_000,
   },
   projects: [

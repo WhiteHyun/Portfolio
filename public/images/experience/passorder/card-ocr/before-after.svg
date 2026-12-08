@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5f6368"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c5221f"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b93901"/></marker>
+  </defs>
+  <rect width="960" height="600" rx="16" fill="#ffffff"/>
+  <style>
+    .t{font-size:15px;fill:#1f1f1f}
+    .s{font-size:12.5px;fill:#5f6368}
+    .h{font-size:17px;font-weight:700;fill:#1f1f1f}
+    .red{font-size:13px;fill:#c5221f;font-weight:600}
+    .box{fill:#f6f7f9;stroke:#d5d8dd;stroke-width:1.2}
+    .pill{fill:#ffffff;stroke:#d5d8dd;stroke-width:1.2}
+    .feat{fill:#fff4ec;stroke:#b93901;stroke-width:1.6}
+  </style>
+
+  <!-- 이전 -->
+  <text x="32" y="40" class="h">이전</text>
+  <text x="80" y="40" class="s">Feature 모듈이 서로 구현을 직접 의존 → 원모듈로 합침</text>
+
+  <rect x="40" y="64" width="250" height="44" rx="10" class="box"/><text x="165" y="91" class="t" text-anchor="middle">Feature A</text>
+  <rect x="40" y="124" width="250" height="44" rx="10" class="box"/><text x="165" y="151" class="t" text-anchor="middle">Feature B</text>
+  <path d="M300 86 C 330 100, 330 132, 300 146" fill="none" stroke="#5f6368" stroke-width="1.4" marker-end="url(#a)"/>
+  <path d="M30 146 C 0 132, 0 100, 30 86" fill="none" stroke="#5f6368" stroke-width="1.4" marker-end="url(#a)"/>
+  <text x="165" y="196" class="s" text-anchor="middle">Protocol이 아니라 구현을 직접 참조</text>
+
+  <path d="M350 118 L 430 118" fill="none" stroke="#5f6368" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="390" y="108" class="s" text-anchor="middle">합침</text>
+
+  <rect x="450" y="60" width="470" height="150" rx="12" class="box"/>
+  <text x="472" y="86" class="t" font-weight="700">원모듈</text>
+  <rect x="472" y="102" width="96" height="30" rx="15" class="pill"/><text x="520" y="122" class="s" text-anchor="middle">장바구니</text>
+  <rect x="578" y="102" width="96" height="30" rx="15" class="pill"/><text x="626" y="122" class="s" text-anchor="middle">재주문</text>
+  <rect x="684" y="102" width="96" height="30" rx="15" class="pill"/><text x="732" y="122" class="s" text-anchor="middle">패스머니</text>
+  <rect x="790" y="102" width="110" height="30" rx="15" class="pill"/><text x="845" y="122" class="s" text-anchor="middle">Service (API)</text>
+  <text x="472" y="166" class="s">여기서부터 마이크로 피처 아키텍처로 조금씩 떼어 내기로 결정</text>
+  <text x="472" y="188" class="s">→ 그 이후 진행한 Feature 모듈이 카드 OCR</text>
+
+  <line x1="32" y1="240" x2="928" y2="240" stroke="#e3e5e8" stroke-width="1"/>
+
+  <!-- 이후 -->
+  <text x="32" y="278" class="h">이후</text>
+  <text x="80" y="278" class="s">OCR은 독립 Feature 모듈로, 원모듈은 OCR에 한 방향으로만 의존</text>
+
+  <rect x="40" y="304" width="380" height="250" rx="12" class="box"/>
+  <text x="62" y="330" class="t" font-weight="700">원모듈 (UIKit 결제 흐름)</text>
+  <rect x="62" y="346" width="96" height="30" rx="15" class="pill"/><text x="110" y="366" class="s" text-anchor="middle">장바구니</text>
+  <rect x="168" y="346" width="96" height="30" rx="15" class="pill"/><text x="216" y="366" class="s" text-anchor="middle">재주문</text>
+  <rect x="274" y="346" width="96" height="30" rx="15" class="pill"/><text x="322" y="366" class="s" text-anchor="middle">패스머니</text>
+  <rect x="62" y="392" width="336" height="44" rx="10" class="pill"/>
+  <text x="230" y="411" class="s" text-anchor="middle">Coordinator</text>
+  <text x="230" y="428" class="s" text-anchor="middle">→ UIHostingController로 OCR 화면 표시</text>
+  <rect x="62" y="450" width="150" height="40" rx="10" class="pill"/><text x="137" y="475" class="s" text-anchor="middle">Service (API)</text>
+  <rect x="226" y="450" width="172" height="40" rx="10" class="pill"/><text x="312" y="475" class="s" text-anchor="middle">로깅 구현</text>
+  <text x="62" y="528" class="s">기존 결제 코드는 최소한만 수정</text>
+
+  <rect x="560" y="304" width="360" height="190" rx="12" class="feat"/>
+  <text x="582" y="330" class="t" font-weight="700" fill="#b93901">OCR Feature 모듈 (TCA · SwiftUI)</text>
+  <text x="582" y="358" class="s">· Vision 실시간 인식 + Luhn 검증</text>
+  <text x="582" y="380" class="s">· 카메라 프리뷰: 기존 AVFoundation 구현을</text>
+  <text x="594" y="398" class="s">UIViewRepresentable로 재사용</text>
+  <text x="582" y="420" class="s">· API 요청 없음 → Service를 모름</text>
+  <rect x="582" y="436" width="316" height="40" rx="10" class="pill"/><text x="740" y="461" class="s" text-anchor="middle">로깅 Protocol (밖에서 구현을 주입받음)</text>
+
+  <path d="M420 370 L 558 370" fill="none" stroke="#b93901" stroke-width="1.8" marker-end="url(#o)"/>
+  <text x="489" y="360" class="s" text-anchor="middle">의존</text>
+
+  <path d="M398 470 C 470 470, 500 456, 580 456" fill="none" stroke="#5f6368" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#a)"/>
+  <text x="489" y="490" class="s" text-anchor="middle">구현 주입 (DIP)</text>
+
+  <path d="M600 496 C 560 540, 300 560, 180 494" fill="none" stroke="#c5221f" stroke-width="1.4" stroke-dasharray="3 4" marker-end="url(#r)"/>
+  <text x="400" y="574" class="red" text-anchor="middle">✕ OCR → Service 직접 의존은 양방향 의존이 되어 막음</text>
+
+  <rect x="660" y="520" width="200" height="40" rx="10" class="box"/><text x="760" y="545" class="s" text-anchor="middle">Demo 앱 (단독 실행·개발)</text>
+  <path d="M760 518 L 760 496" fill="none" stroke="#5f6368" stroke-width="1.4" marker-end="url(#a)"/>
+</svg>

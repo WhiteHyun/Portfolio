@@ -1,0 +1,87 @@
+'use client'
+
+import { useEffect, useState } from 'react'
+
+// 시스템 / 라이트 / 다크 전환. SEED 토큰은 <html data-seed-color-mode>로 모드를 고릅니다
+// (system | light-only | dark-only). 선택은 localStorage('theme')에 저장하고,
+// 첫 페인트 전 적용은 layout.tsx의 인라인 스크립트(themeInitScript)가 맡습니다.
+export type ThemeChoice = 'system' | 'light' | 'dark'
+
+export const THEME_STORAGE_KEY = 'theme'
+
+export const themeInitScript = `(function(){try{var t=localStorage.getItem('${THEME_STORAGE_KEY}');if(t==='light'||t==='dark'){document.documentElement.dataset.seedColorMode=t+'-only'}}catch(e){}})()`
+
+const options: { value: ThemeChoice; label: string; icon: React.ReactNode }[] = [
+  {
+    value: 'system',
+    label: '시스템 설정',
+    icon: (
+      <svg viewBox="0 0 16 16" aria-hidden="true">
+        <rect x="1.75" y="2.75" width="12.5" height="8.5" rx="1.5" />
+        <path d="M5.5 13.75h5M8 11.25v2.5" />
+      </svg>
+    ),
+  },
+  {
+    value: 'light',
+    label: '라이트',
+    icon: (
+      <svg viewBox="0 0 16 16" aria-hidden="true">
+        <circle cx="8" cy="8" r="3" />
+        <path d="M8 1.25v1.5M8 13.25v1.5M1.25 8h1.5M13.25 8h1.5M3.2 3.2l1.06 1.06M11.74 11.74l1.06 1.06M3.2 12.8l1.06-1.06M11.74 4.26l1.06-1.06" />
+      </svg>
+    ),
+  },
+  {
+    value: 'dark',
+    label: '다크',
+    icon: (
+      <svg viewBox="0 0 16 16" aria-hidden="true">
+        <path d="M13.5 9.6A5.75 5.75 0 0 1 6.4 2.5a5.75 5.75 0 1 0 7.1 7.1Z" />
+      </svg>
+    ),
+  },
+]
+
+function apply(choice: ThemeChoice) {
+  const root = document.documentElement
+  root.dataset.seedColorMode = choice === 'system' ? 'system' : `${choice}-only`
+  try {
+    if (choice === 'system') localStorage.removeItem(THEME_STORAGE_KEY)
+    else localStorage.setItem(THEME_STORAGE_KEY, choice)
+  } catch {
+    // 저장소를 못 쓰는 환경(사생활 보호 모드 등)에서는 이번 방문에만 적용합니다.
+  }
+}
+
+export function ThemeToggle() {
+  const [choice, setChoice] = useState<ThemeChoice>('system')
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(THEME_STORAGE_KEY)
+      if (saved === 'light' || saved === 'dark') setChoice(saved)
+    } catch {}
+  }, [])
+
+  return (
+    <div className="theme-toggle" role="group" aria-label="화면 테마">
+      {options.map((o) => (
+        <button
+          key={o.value}
+          type="button"
+          className="theme-toggle-button"
+          aria-pressed={choice === o.value}
+          aria-label={o.label}
+          title={o.label}
+          onClick={() => {
+            setChoice(o.value)
+            apply(o.value)
+          }}
+        >
+          {o.icon}
+        </button>
+      ))}
+    </div>
+  )
+}
