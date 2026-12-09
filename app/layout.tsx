@@ -27,8 +27,11 @@ export const metadata: Metadata = {
     locale: 'ko_KR',
   },
   icons: {
-    icon: [{ url: '/favicon.ico' }, { url: '/favicon.png', type: 'image/png' }],
-    apple: '/favicon-192x192.png',
+    icon: [
+      { url: '/favicon.ico', sizes: '48x48' },
+      { url: '/icon.svg', type: 'image/svg+xml' },
+    ],
+    apple: '/apple-touch-icon.png',
   },
   manifest: '/manifest.json',
 }
