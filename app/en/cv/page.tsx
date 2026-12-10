@@ -20,7 +20,16 @@ function Rows({ rows }: { rows: CvRow[] }) {
             <p className="cven-title">
               {r.url ? <a href={r.url}>{r.title}</a> : r.title}
               {r.org && <span className="cven-org"> — {r.org}</span>}
+              {r.proof && (
+                <span className="cven-org">
+                  {' · '}
+                  <a href={r.proof.url} target="_blank" rel="noopener">
+                    {r.proof.label} ↗
+                  </a>
+                </span>
+              )}
             </p>
+            {r.note && <p className="cven-note">{r.note}</p>}
             {r.lines && (
               <ul className="cv-points">
                 {r.lines.map((l) => (

@@ -17,7 +17,7 @@ test('프로젝트 상세 페이지로 이동할 수 있다', async ({ page }) =
 
 test('이력서 페이지에 주요 섹션이 있다', async ({ page }) => {
   await page.goto('/resume/')
-  for (const name of ['Experience', 'Projects', 'Education', 'Awards', 'Certificates']) {
+  for (const name of ['Experience', 'Projects', 'Education', 'Awards', 'Languages']) {
     await expect(page.getByRole('heading', { level: 2, name })).toBeVisible()
   }
 })
