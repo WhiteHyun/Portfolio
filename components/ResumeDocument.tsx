@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { awards, certificates, education, experiences, type ResumeVariant } from '../content/resume'
+import { awards, education, languages, experiences, type ResumeVariant } from '../content/resume'
 import { getPosts, getProjects } from '../lib/content'
 import { site } from '../lib/site'
 import { Rich } from './sections'
@@ -148,6 +148,7 @@ export function ResumeDocument({ variant }: { variant: ResumeVariant }) {
             <li key={e.name}>
               <span className="cv-compact-main">
                 <span className="cv-compact-title">{e.name}</span> — {e.detail}
+                {e.note && <span className="cv-compact-note">{e.note}</span>}
               </span>
               <span className="cv-date">
                 {e.start} – {e.end}
@@ -173,17 +174,27 @@ export function ResumeDocument({ variant }: { variant: ResumeVariant }) {
         </ul>
       </section>
 
-      <section className="cv-section" aria-labelledby="cv-certificates">
-        <h2 id="cv-certificates" className="cv-heading">
-          Certificates
+      <section className="cv-section" aria-labelledby="cv-languages">
+        <h2 id="cv-languages" className="cv-heading">
+          Languages
         </h2>
         <ul className="cv-compact">
-          {certificates.map((c) => (
-            <li key={c.title}>
+          {languages.map((l) => (
+            <li key={l.name}>
               <span className="cv-compact-main">
-                <span className="cv-compact-title">{c.title}</span> — {c.detail}
+                <span className="cv-compact-title">{l.name}</span> — {l.level}
               </span>
-              <span className="cv-date">{c.year}</span>
+              {l.detail && (
+                <span className="cv-date">
+                  {l.proofUrl ? (
+                    <a href={l.proofUrl} target="_blank" rel="noopener" aria-label={`${l.detail} 성적증명서 보기(PDF, 새 탭)`}>
+                      {l.detail} ↗
+                    </a>
+                  ) : (
+                    l.detail
+                  )}
+                </span>
+              )}
             </li>
           ))}
         </ul>

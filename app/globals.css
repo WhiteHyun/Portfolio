@@ -937,6 +937,12 @@ h3 {
   color: var(--text-muted);
 }
 
+.cv-compact-note {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.875em;
+}
+
 .cv-compact-title {
   color: var(--text);
   font-weight: 600;
@@ -1017,6 +1023,12 @@ h3 {
 
 .cven-title a {
   color: inherit;
+}
+
+.cven-note {
+  margin: 0.2rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.9em;
 }
 
 .cven-org {

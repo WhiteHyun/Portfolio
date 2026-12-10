@@ -7,6 +7,10 @@ export interface CvRow {
   org?: string
   url?: string
   lines?: string[]
+  /** One line under the title, for dates that need context */
+  note?: string
+  /** Supporting document, linked after the row */
+  proof?: { label: string; url: string }
 }
 
 export const cvEn = {
@@ -49,7 +53,7 @@ export const cvEn = {
     { date: '08/2024', title: 'DTOMacro', org: 'Open-source Swift macro that reduces JSON parsing code for API models', url: 'https://github.com/WhiteHyun/DTOMacro' },
   ] as CvRow[],
   education: [
-    { date: '03/2016 – 02/2025', title: 'B.S. in Computer Science and Engineering', org: 'Incheon National University, South Korea' },
+    { date: '03/2016 – 02/2025', title: 'B.S. in Computer Science and Engineering', org: 'Incheon National University, South Korea', note: 'Studied until mid-2017, then mandatory military service (discharged 04/2019). Returned 09/2019, completed coursework 12/2022, degree conferred 02/2025.' },
     { date: '07/2023 – 12/2023', title: 'Naver Boostcamp Web·Mobile, 8th cohort — iOS track', org: 'Completed challenge and membership phases' },
   ] as CvRow[],
   awards: [
@@ -58,6 +62,7 @@ export const cvEn = {
   ] as CvRow[],
   languages: [
     { date: 'Korean', title: 'Native' },
-    { date: 'Japanese', title: 'JLPT N3 (01/2025)' },
+    { date: 'Japanese', title: 'Advanced — fluent conversation', org: 'JLPT N3, top 9% (01/2025)', proof: { label: 'Certificate (PDF)', url: 'https://whitehyun.com/files/jlpt-n3-certificate.pdf' } },
+    { date: 'English', title: 'Conversational — everyday conversation' },
   ] as CvRow[],
 }

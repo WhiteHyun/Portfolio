@@ -27,6 +27,16 @@ export interface Education {
   detail: string
   start: string
   end: string
+  /** 기간만 보면 오해할 수 있을 때 붙이는 한 줄 설명 */
+  note?: string
+}
+
+export interface Language {
+  name: string
+  level: string
+  detail?: string
+  /** 증빙 파일. 개인정보를 가린 사본만 둔다 */
+  proofUrl?: string
 }
 
 export interface Award {
@@ -132,6 +142,7 @@ export const education: Education[] = [
     detail: '컴퓨터공학부 학사',
     start: '2016.03',
     end: '2025.02',
+    note: '2017년 1학기 후 군 복무(2019.04 전역) · 2019년 2학기 복학 · 2022.12 수료 · 2025.02 졸업',
   },
 ]
 
@@ -148,10 +159,7 @@ export const awards: Award[] = [
   },
 ]
 
-export const certificates: Award[] = [
-  {
-    title: 'JLPT N3',
-    detail: '일본어능력시험',
-    year: '2025.01',
-  },
+export const languages: Language[] = [
+  { name: '일본어', level: '상급 회화 가능', detail: 'JLPT N3 상위 9% (2025.01)', proofUrl: '/files/jlpt-n3-certificate.pdf' },
+  { name: '영어', level: '일상 회화 가능' },
 ]
