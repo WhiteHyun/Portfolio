@@ -137,14 +137,42 @@ for (const [path, title, first, cart] of [
   })
 }
 
-test('영문 CV의 새 사례 링크는 경력기술서와 같은 글을 가리킨다', async ({ page }) => {
-  for (const [slug, heading] of [['test-reliability', 'TCA 테스트'], ['cart-rules', '장바구니 할인']]) {
-    const path = `/experience/passorder/${slug}/`
-    await page.goto('/en/cv/')
-    await expect(page.locator(`.english-resume a[href$="${path}"]`)).toHaveAttribute('hreflang', 'ko')
+const topics = ['test-reliability', 'cart-rules', 'auth-session', 'release-pipeline', 'card-ocr']
+
+test('영문 홈, CV와 PDF가 동일한 영문 사례 다섯 편으로 연결된다', async ({ page }) => {
+  const pdf = (await (await page.request.get('/resume.pdf')).body()).toString('latin1')
+  const urls = topics.map((topic) => `/en/experience/passorder/${topic}/`)
+  await page.goto('/')
+  for (const path of urls) {
+    await expect(page.locator(`.profile-writing a[href="${path}"]`)).toHaveAttribute('hreflang', 'en')
+    expect(pdf).toContain(`/URI (https://whitehyun.com${path})`)
+  }
+  await page.goto('/en/cv/')
+  const cases = page.getByRole('link', { name: /^Case study/ })
+  await expect(cases).toHaveCount(urls.length)
+  for (const [index, path] of urls.entries()) {
+    await expect(cases.nth(index)).toHaveAttribute('href', path)
+    await cases.nth(index).click()
+    await expect(page.locator('article[lang="en"] .prose')).not.toContainText(/[가-힣]/)
+    await expect(page.locator('.prose h2').first()).toBeVisible()
+    await page.getByRole('link', { name: 'Back to resume' }).click()
+    await expect(page).toHaveURL(/\/en\/cv\/$/)
+  }
+})
+
+test('모바일에서 국문 사례와 영문판을 같은 주제로 오갈 수 있다', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 })
+  for (const topic of topics) {
+    const path = `/experience/passorder/${topic}/`
     await page.goto('/resume/')
     await page.locator(`.cv-item-title a[href="${path}"]`).click()
-    await expect(page.getByRole('heading', { level: 1 })).toContainText(heading)
-    await expect(page.locator('.prose')).toContainText('테스트')
+    await expect(page.locator('.prose')).toContainText(/[가-힣]/)
+    await page.getByRole('link', { name: 'Read in English' }).click()
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://whitehyun.com/en${path}`)
+    await expect(page.locator('article')).toHaveAttribute('lang', 'en')
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), topic).toBeLessThanOrEqual(360)
+    await page.getByRole('link', { name: '한국어로 읽기' }).click()
+    await expect(page.locator('article')).toHaveAttribute('lang', 'ko')
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://whitehyun.com${path}`)
   }
 })

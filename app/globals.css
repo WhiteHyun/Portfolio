@@ -593,6 +593,25 @@ h3 {
 }
 
 /* 성과 상세 페이지 */
+.case-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.case-study:lang(en) :is(.page-title, h2) {
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.case-study:lang(en) .topic-result {
+  text-wrap: pretty;
+}
+
+.case-study:lang(en) .prose {
+  overflow-wrap: anywhere;
+}
+
 .topic-meta {
   margin: 0 0 0.5rem;
   color: var(--text-muted);

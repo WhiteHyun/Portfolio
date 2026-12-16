@@ -153,8 +153,9 @@ export async function getExperienceDetail(slug: string) {
 }
 
 // 성과별 상세: content/experience/<회사 slug>/<topic>.md
-export async function getExperienceTopic(slug: string, topic: string) {
-  const entry = readDir(path.join('experience', slug)).find((e) => e.slug === topic)
+export async function getExperienceTopic(slug: string, topic: string, locale: 'ko' | 'en' = 'ko') {
+  const dir = path.join('experience', slug, locale === 'en' ? 'en' : '')
+  const entry = readDir(dir).find((e) => e.slug === topic)
   if (!entry) return null
   // 맨 위 요약 블록: 결과 → 기간·역할·기술 순서로 보여 줍니다.
   const meta = {

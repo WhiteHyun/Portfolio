@@ -4,6 +4,7 @@ import { IconDownload } from '@tabler/icons-react'
 import { cvEn } from '../../../content/cv-en'
 import { languages } from '../../../content/resume'
 import { getProjects } from '../../../lib/content'
+import { englishCasePath } from '../../../lib/case-studies'
 import { site } from '../../../lib/site'
 import { Rich } from '../../../components/sections'
 import './resume.css'
@@ -46,7 +47,7 @@ export default function CvEnPage() {
           {cvEn.achievements.map((item) => (
             <li key={item.topic}>
               <Rich text={item.detail} />{' '}
-              <a href={`${site.url}/experience/passorder/${item.topic}/`} hrefLang="ko">Case study (KO)</a>
+              <a href={englishCasePath(item.topic)} hrefLang="en" aria-label={`Case study · ${item.title}`}>Case study</a>
             </li>
           ))}
           {cvEn.otherWork.map((item) => <li key={item}><Rich text={item} /></li>)}

@@ -4,6 +4,7 @@ import { cvEn } from '../content/cv-en'
 import { engineeringStories } from '../content/engineering'
 import { experiences, intro } from '../content/resume'
 import { getPosts, getProjects } from '../lib/content'
+import { englishCasePath } from '../lib/case-studies'
 import { site } from '../lib/site'
 import { AppIcon, Rich } from './sections'
 import { SeoulTime } from './SeoulTime'
@@ -128,9 +129,8 @@ export function Portfolio({ locale }: { locale: 'en' | 'ko' }) {
           <ul className="profile-writing">
             {cvEn.achievements.map(({ topic, title }) => (
               <li key={topic}>
-                <a href={`/experience/${work.slug}/${topic}/`} hrefLang="ko">
+                <a href={en ? englishCasePath(topic) : `/experience/${work.slug}/${topic}/`} hrefLang={locale}>
                   {en ? title : work.highlights?.find((item) => item.topic === topic)?.title}
-                  {en && <small>KO</small>}
                   <IconArrowUpRight size={17} aria-hidden />
                 </a>
               </li>

@@ -1,9 +1,9 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { experiences } from '../../../../content/resume'
 import { getExperienceTopic } from '../../../../lib/content'
-import { Rich } from '../../../../components/sections'
+import { CaseStudy } from '../../../../components/CaseStudy'
+import { caseAlternates } from '../../../../lib/case-studies'
 
 type Params = { slug: string; topic: string }
 
@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   return {
     title: found.highlight.title,
     description: found.highlight.points[0]?.replaceAll('**', ''),
-    alternates: { canonical: `/experience/${slug}/${topic}/` },
+    alternates: caseAlternates(slug, topic, 'ko'),
   }
 }
 
@@ -40,46 +40,16 @@ export default async function TopicPage({ params }: { params: Promise<Params> })
   const { exp, highlight } = found
 
   return (
-    <article>
-      <Link href={`/experience/${slug}/`} className="back-link">
-        ← {exp.companyNote ?? exp.company}
-      </Link>
-      <header className="article-header">
-        <p className="topic-meta">
-          {exp.company}
-          {exp.companyNote && ` · ${exp.companyNote}`} · {exp.role}
-        </p>
-        <h1 className="page-title">{highlight.title}</h1>
-        {detail.meta.result && <p className="topic-result">{detail.meta.result}</p>}
-        <dl className="facts topic-facts">
-          {detail.meta.period && (
-            <div>
-              <dt>기간</dt>
-              <dd>{detail.meta.period}</dd>
-            </div>
-          )}
-          {detail.meta.role && (
-            <div>
-              <dt>역할</dt>
-              <dd>{detail.meta.role}</dd>
-            </div>
-          )}
-          {detail.meta.stack.length > 0 && (
-            <div>
-              <dt>기술</dt>
-              <dd>{detail.meta.stack.join(' · ')}</dd>
-            </div>
-          )}
-        </dl>
-        <ul className="topic-summary">
-          {highlight.points.map((pt) => (
-            <li key={pt}>
-              <Rich text={pt} />
-            </li>
-          ))}
-        </ul>
-      </header>
-      <div className="prose" dangerouslySetInnerHTML={{ __html: detail.html }} />
-    </article>
+    <CaseStudy
+      locale="ko"
+      slug={slug}
+      topic={topic}
+      title={highlight.title}
+      company={exp.company}
+      product={exp.companyNote}
+      role={exp.role}
+      points={highlight.points}
+      detail={detail}
+    />
   )
 }

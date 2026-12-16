@@ -1,6 +1,8 @@
 import type { MetadataRoute } from 'next'
 import { getExperienceSlugs, getPosts, getProjects } from '../lib/content'
 import { site } from '../lib/site'
+import { cvEn } from '../content/cv-en'
+import { englishCasePath } from '../lib/case-studies'
 import { experiences } from '../content/resume'
 
 export const dynamic = 'force-static'
@@ -15,5 +17,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ? (e.highlights ?? []).filter((h) => h.topic).map((h) => ({ url: `${site.url}/experience/${e.slug}/${h.topic}/` }))
       : [],
   )
-  return [...pages, ...experience, ...topics, ...projects, ...posts]
+  const englishTopics = cvEn.achievements.map(({ topic }) => ({ url: site.url + englishCasePath(topic) }))
+  return [...pages, ...experience, ...topics, ...englishTopics, ...projects, ...posts]
 }
