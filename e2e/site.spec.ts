@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test'
 test('홈에 소개, 경력, 프로젝트, 글 섹션이 보인다', async ({ page }) => {
   await page.goto('/')
   await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName('SeungHyun Hong')
-  await expect(page.locator('.profile-impact')).toContainText('492 to 42')
+  await expect(page.locator('.profile-impact')).toContainText('three cart entry points')
   await expect(page.getByRole('link', { name: 'Email' })).toHaveAttribute('href', /^mailto:/)
   for (const name of ['Experience', 'Projects', 'Writing']) {
     await expect(page.getByRole('heading', { level: 2, name })).toBeVisible()
@@ -84,7 +84,7 @@ test('테마 토글로 다크를 고르면 새로고침 후에도 유지된다',
 
 test('경력기술서·영문 CV·이력서 버전 페이지가 열린다', async ({ page }) => {
   await page.goto('/career/')
-  for (const name of [/인증 세션 Gate/, /배포 파이프라인/, /카드 OCR/]) {
+  for (const name of [/TCA 테스트 환경/, /장바구니 할인 규칙/, /인증 세션 Gate/, /배포 파이프라인/, /카드 OCR/]) {
     await expect(page.getByRole('heading', { level: 2, name })).toBeVisible()
   }
   await page.goto('/en/cv/')
@@ -94,7 +94,7 @@ test('경력기술서·영문 CV·이력서 버전 페이지가 열린다', asyn
   await page.goto('/resume/platform/')
   await expect(page.locator('.cv-item-title').first()).toContainText('인증 세션 Gate')
   await page.goto('/resume/product/')
-  await expect(page.locator('.cv-item-title').first()).toContainText('탈퇴 방어')
+  await expect(page.locator('.cv-item-title').first()).toContainText('디저트 추천')
 })
 
 test('본문 이미지는 원본을 새 탭으로 여는 링크로 감싸진다', async ({ page }) => {
@@ -116,5 +116,35 @@ test('회사 경험 상세 페이지에서 성과별 상세로 이동할 수 있
   await expect(page).toHaveURL(/\/experience\/passorder\/auth-session\/$/)
   for (const name of ['배경', '원인', '배포 후 revert', '결과']) {
     await expect(page.getByRole('heading', { level: 2, name })).toBeVisible()
+  }
+})
+
+for (const [path, title, first, cart] of [
+  ['/', 'How I Engineer', 'deliberately broken test', 'two at full price'],
+  ['/ko/', '제가 개발하는 방식', '일부러 틀린 테스트', '정상가 두 잔'],
+]) {
+  test(`${path}에서 개발 사례를 키보드로 펼쳐 읽을 수 있다`, async ({ page }) => {
+    await page.goto(path)
+    const stories = page.getByRole('region', { name: title })
+    await expect(stories.locator('summary').first()).toContainText(first)
+    await expect(stories.locator('details').first().locator('p')).toBeVisible()
+    const answer = stories.getByText(cart)
+    await expect(answer).toBeHidden()
+    await stories.locator('summary').nth(1).press('Enter')
+    await expect(answer).toBeVisible()
+    await stories.locator('summary').nth(1).press('Space')
+    await expect(answer).toBeHidden()
+  })
+}
+
+test('영문 CV의 새 사례 링크는 경력기술서와 같은 글을 가리킨다', async ({ page }) => {
+  for (const [slug, heading] of [['test-reliability', 'TCA 테스트'], ['cart-rules', '장바구니 할인']]) {
+    const path = `/experience/passorder/${slug}/`
+    await page.goto('/en/cv/')
+    await expect(page.locator(`.english-resume a[href$="${path}"]`)).toHaveAttribute('hreflang', 'ko')
+    await page.goto('/resume/')
+    await page.locator(`.cv-item-title a[href="${path}"]`).click()
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(heading)
+    await expect(page.locator('.prose')).toContainText('테스트')
   }
 })

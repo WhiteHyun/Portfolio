@@ -1,35 +1,43 @@
 // Shared by the English portfolio, printable CV and /resume.pdf.
 // After editing, run npm run resume to rebuild the PDF from the static export.
 export const cvEn = {
-  intro: 'I build payment and account features for PassOrder, a coffee ordering app in South Korea. I also built Lens, a macOS proxy for debugging network traffic.',
+  intro: 'I work on checkout at PassOrder, a Korean coffee ordering app. When a bug is hard to reproduce, I use Lens, a macOS proxy I built to control what the app gets back from the server.',
   company: 'Paytalab',
   product: 'PassOrder',
   date: 'Dec 2024 – Present',
   url: 'https://apps.apple.com/kr/app/id1350702018',
   achievements: [
     {
+      topic: 'test-reliability',
+      title: 'Why a deliberately broken test still passed',
+      summary: 'Restored failure reporting for **TCA tests** in staging.',
+      detail: 'Found why failing TCA assertions went unreported in Swift Testing. Verified the fix with a deliberately broken test and corrected **28 existing tests** without weakening their checks.',
+    },
+    {
+      topic: 'cart-rules',
+      title: 'Keeping discounts consistent across three ways to order',
+      summary: 'Unified discount and option rules across **three cart entry points**.',
+      detail: 'Captured discount and option rules in characterization tests before extracting shared cart logic for **three entry points**. Added dessert recommendations and tracked impressions and taps.',
+    },
+    {
       topic: 'auth-session',
-      title: 'How I reduced authorization failures on iOS',
-      summary: 'Cut weekly authorization failures from **492 to 42**.',
-      detail: 'Cut weekly authorization failures from **492 to 42** in nine weeks. Routed both networking stacks through a Swift actor that checks session requirements and combines concurrent token refreshes. Added regression tests after rolling back a release that logged users out.',
+      title: 'What I missed in a token refresh rollout',
+      summary: 'Coordinated token refresh across **two networking stacks**.',
+      detail: 'Used a Swift actor to share one token refresh across two networking stacks. Rolled back a release that signed users out, fixed session detection and added regression tests. Weekly authorization failures fell from **394 before relaunch to 42 in week nine**.',
     },
     {
       topic: 'release-pipeline',
       title: 'Moving iOS releases off developers’ Macs',
-      summary: 'Saved **about an hour per release** by automating distribution.',
-      detail: 'Saved **about an hour per release** by moving Fastlane to GitHub Actions. Merging to main submits the app for review and distributes builds to three test environments.',
+      detail: 'Moved Fastlane to GitHub Actions so the team could submit to the App Store and distribute builds to **three test environments** from the same commit.',
     },
     {
       topic: 'card-ocr',
       title: 'Adding SwiftUI card scanning to a UIKit app',
-      summary: 'Added SwiftUI card scanning to **3 payment entry points**.',
-      detail: 'Integrated a SwiftUI card scanner at **three entry points** in a UIKit payment flow. Packaged Vision OCR and Luhn validation in a reusable TCA module.',
+      detail: 'Integrated a SwiftUI card scanner into three UIKit payment flows. Packaged Vision OCR and Luhn validation in a reusable TCA module.',
     },
   ],
   otherWork: [
-    'Fixed a session identifier bug at cold start, reducing daily HTTP 422 errors on the analytics API from **over 500,000 to zero**.',
-    'Designed and shipped an account deletion flow on iOS. The share of users who stopped before deleting their account rose from **7.85% to 9.43%**.',
-    'Built an AI-assisted workflow for the iOS and Android teams to turn specs into implementation plans, review changes for crash risks and keep Jira in sync with pull requests.',
+    'Traced missing A/B test groups in Google Analytics to an unregistered custom dimension and documented the setup for future experiments.',
   ],
   skills: [
     ['iOS and macOS', 'Swift, Swift Concurrency, UIKit, SwiftUI, TCA, RxSwift, SwiftNIO'],
@@ -39,7 +47,7 @@ export const cvEn = {
     {
       slug: 'lens',
       summary: 'A macOS proxy for debugging HTTP and HTTPS traffic.',
-      detail: 'Built a macOS debugging proxy with SwiftNIO. Its rule engine simulates latency, errors and empty responses without a live backend. I used it in QA to reproduce a race during token refresh. A separate XPC helper handles privileged network operations.',
+      detail: 'Built a SwiftNIO proxy with an XPC helper for privileged operations. Used it at PassOrder to simulate store rankings in the iOS Simulator and reproduce a race during token refresh.',
     },
     {
       slug: 'jlpt-plus',

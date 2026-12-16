@@ -1,7 +1,8 @@
 import { GeistSans } from 'geist/font/sans'
-import { IconArrowRight, IconArrowUpRight, IconBrandGithub, IconFileText, IconMail, IconMapPin } from '@tabler/icons-react'
+import { IconArrowRight, IconArrowUpRight, IconBrandGithub, IconChevronDown, IconFileText, IconMail, IconMapPin } from '@tabler/icons-react'
 import { cvEn } from '../content/cv-en'
-import { experiences } from '../content/resume'
+import { engineeringStories } from '../content/engineering'
+import { experiences, intro } from '../content/resume'
 import { getPosts, getProjects } from '../lib/content'
 import { site } from '../lib/site'
 import { AppIcon, Rich } from './sections'
@@ -10,9 +11,9 @@ import { ThemeToggle } from './ThemeToggle'
 import './portfolio.css'
 
 const koHighlights = [
-  '주간 인가 실패를 **492건에서 42건**으로 줄였습니다.',
-  '배포를 자동화해 **배포당 약 1시간**을 절약했습니다.',
-  'UIKit 결제 흐름의 **세 진입점**에 SwiftUI 카드 스캐너를 적용했습니다.',
+  'Staging에서 **TCA 테스트**의 실패가 기록되도록 고쳤습니다.',
+  '**세 가지 담기 경로**에서 할인과 옵션 규칙을 통일했습니다.',
+  '**두 네트워크 계층**이 토큰 갱신 작업을 공유하도록 했습니다.',
 ]
 
 export function Portfolio({ locale }: { locale: 'en' | 'ko' }) {
@@ -48,7 +49,7 @@ export function Portfolio({ locale }: { locale: 'en' | 'ko' }) {
         <header className="profile-intro">
           <h1>{en ? site.nameEn : site.name}<span aria-hidden>.</span></h1>
           <p className="position">{en ? site.role : 'iOS 개발자'}</p>
-          <p className="bio">{en ? cvEn.intro : '카페 선주문 앱 패스오더에서 결제와 회원 기능을 만듭니다. 네트워크 트래픽을 분석하는 macOS 디버깅 프록시 Lens도 만들었습니다.'}</p>
+          <p className="bio">{en ? cvEn.intro : intro}</p>
           <div className="profile-links">
             <a className="resume-link" href={en ? '/resume.pdf' : '/resume/'} target={en ? '_blank' : undefined} rel="noopener">
               <IconFileText size={19} aria-hidden />
@@ -74,10 +75,25 @@ export function Portfolio({ locale }: { locale: 'en' | 'ko' }) {
             <span>{en ? cvEn.date : `${work.start} – 현재`}</span>
           </div>
           <ul className="profile-impact">
-            {(en ? cvEn.achievements.map((item) => item.summary) : koHighlights).map((item) => (
+            {(en ? cvEn.achievements.flatMap((item) => item.summary ?? []) : koHighlights).map((item) => (
               <li key={item}><Rich text={item} /></li>
             ))}
           </ul>
+        </section>
+
+        <section className="engineering" aria-labelledby="engineering">
+          <div className="profile-heading">
+            <h2 id="engineering">{en ? 'How I Engineer' : '제가 개발하는 방식'}</h2>
+          </div>
+          {engineeringStories.map((story, index) => {
+            const { question, answer } = story[locale]
+            return (
+              <details key={story.id} open={index === 0}>
+                <summary>{question}<IconChevronDown size={18} aria-hidden /></summary>
+                <p>{answer}</p>
+              </details>
+            )
+          })}
         </section>
 
         <section aria-labelledby="projects-title">

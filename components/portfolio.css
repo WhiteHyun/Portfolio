@@ -143,6 +143,34 @@
 .profile-impact li { padding-left: 0.2rem; }
 .profile-impact ::marker { color: var(--highlight); font-size: 0.8em; }
 .profile-impact strong { font-weight: 550; color: var(--ink); }
+.engineering .profile-heading { margin-bottom: 0; }
+.engineering details { border-bottom: 1px solid var(--line); }
+.engineering summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.95rem;
+  list-style: none;
+  cursor: pointer;
+  font-size: 1.025rem;
+  font-weight: 580;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+.engineering summary::-webkit-details-marker { display: none; }
+.engineering summary:focus-visible { outline: 2px solid var(--highlight); outline-offset: 2px; }
+.engineering summary svg { color: var(--subtle); }
+.engineering summary:hover, .engineering details[open] svg { color: var(--highlight); }
+.engineering details[open] svg { transform: rotate(180deg); }
+.engineering p {
+  color: var(--body);
+  line-height: 1.65;
+  font-size: 0.975rem;
+  text-wrap: pretty;
+  padding-bottom: 1.2rem;
+}
+.portfolio:lang(ko) :is(.bio, .engineering) { word-break: keep-all; overflow-wrap: anywhere; }
 .profile-projects { display: grid; gap: 1.5rem; }
 .profile-projects a:hover svg, .profile-writing a:hover svg { color: var(--highlight); }
 .profile-writing a { gap: 0.75rem; padding-block: 0.7rem; }

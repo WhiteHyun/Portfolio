@@ -46,7 +46,7 @@ export interface Award {
 }
 
 export const intro =
-  '복잡한 제품 문제의 근본 원인을 찾아 재발하지 않는 구조로 해결하는 iOS 개발자입니다. 새 기술은 팀이 함께 쓰는 개발 환경과 기준으로 넓히고, 반복되는 일은 자동화해 팀의 생산성을 높입니다.'
+  '패스오더에서 주문과 결제 기능을 만듭니다. 기존 코드를 바꿀 때는 지켜야 할 동작부터 테스트로 남깁니다. 재현하기 어려운 오류를 직접 실험해 보려고 macOS 프록시 Lens를 만들었습니다.'
 
 // 공고별 이력서 버전. 사실은 아래 experiences 하나를 쓰고, 소개 문구와 성과 순서·구성만 바꿉니다.
 // highlights에는 성과의 topic 또는 title을 원하는 순서로 적습니다. 비우면 원래 순서 전체.
@@ -64,14 +64,14 @@ export const resumeVariants: ResumeVariant[] = [
     label: '플랫폼·아키텍처',
     intro:
       '인증 세션, 배포 파이프라인, 모듈 구조처럼 여러 기능이 함께 기대는 기반을 정리해 온 iOS 개발자입니다. 반복되는 일은 자동화해서 팀이 같이 쓰는 도구로 만듭니다.',
-    highlights: ['auth-session', 'release-pipeline', 'card-ocr', 'AI 기반 개발 워크플로 설계', '사용자 행동 로그 API 422 에러 해결'],
+    highlights: ['auth-session', 'test-reliability', 'release-pipeline', 'cart-rules', 'AI 기반 개발 워크플로 설계'],
   },
   {
     slug: 'product',
     label: '제품·기능 개발',
     intro:
       'F&B 주문 앱 패스오더에서 결제·회원 흐름의 신규 기능을 만들고 운영하는 iOS 개발자입니다. 지표로 결과를 확인하고, 문제가 생기면 원인을 끝까지 찾아 고칩니다.',
-    highlights: ['탈퇴 방어 플로우 iOS 선배포', 'card-ocr', 'auth-session', '사용자 행동 로그 API 422 에러 해결', 'release-pipeline'],
+    highlights: ['cart-rules', 'card-ocr', '실험 데이터 누락 원인 분석과 팀 가이드 작성', 'auth-session', 'test-reliability'],
   },
 ]
 
@@ -85,21 +85,35 @@ export const experiences: Experience[] = [
     summary: 'F&B 주문 플랫폼 패스오더의 iOS 신규 기능 개발과 운영을 맡고 있습니다.',
     highlights: [
       {
-        title: '인증 세션 Gate 도입으로 iOS 인가 실패 감소',
-        topic: 'auth-session',
+        title: '실패해도 통과하던 TCA 테스트 환경 복구',
+        topic: 'test-reliability',
         points: [
-          '인가 실패 대부분이 토큰 없이 나간 요청과 게스트 토큰으로 유저 API를 호출한 요청. 세션 전환 중 늦게 도착한 응답이 유저 식별자를 다시 저장하는 경합도 확인',
-          '요청별로 필요한 세션(CredentialIntent)을 선언하고, 레거시 APIClient와 신규 Networker가 actor 기반 Gate를 거치도록 통합. 토큰 복구는 single-flight',
-          '첫 배포 후 로그인 풀림 회귀로 revert, 수정과 회귀 테스트 추가 후 재배포. 주간 인가 실패 **492건 → 42건** (재배포 9주 후)',
+          '기대값을 일부러 틀리게 바꿔도 테스트가 통과하는 현상을 재현하고, Staging 구성에서 Swift Testing을 감지하지 못하는 원인을 추적',
+          'Tuist 테스트 타깃에 지원 모듈을 연결해 같은 테스트가 실패하는지 확인하고, 검증 강도를 유지하며 결제수단·신고 테스트 **28개**의 누락된 액션과 기대값 수정',
         ],
       },
       {
-        title: 'iOS 배포 파이프라인 자동화와 표준화',
+        title: '디저트 추천을 추가하며 장바구니 할인 규칙 보존',
+        topic: 'cart-rules',
+        points: [
+          '할인 수량 분할과 동일 옵션 병합을 특성화 테스트로 기록한 뒤 메뉴 상세·메뉴판 추천·장바구니 추천 **세 경로**에서 쓰는 공통 로직으로 추출',
+          '추천 메뉴 노출과 탭 이벤트를 계측하고, 담기 직전에 프로모션이 바뀌면 가격을 다시 확인하도록 구현',
+        ],
+      },
+      {
+        title: '인증 세션 Gate 도입과 로그아웃 회귀 대응',
+        topic: 'auth-session',
+        points: [
+          '기존 APIClient와 신규 Networker가 하나의 Swift actor를 거치도록 설계해 동시 요청이 같은 토큰 갱신 작업을 공유',
+          '로그인이 풀리는 문제로 첫 배포를 되돌린 뒤 세션 판별 기준을 통일하고 회귀 테스트 추가. 주간 인가 실패는 재배포 직전 **394건**에서 **9주 차 42건**으로 감소',
+        ],
+      },
+      {
+        title: 'iOS 배포 파이프라인 자동화',
         topic: 'release-pipeline',
         points: [
-          '아카이빙·App Store 업로드·dSYM·App Distribution을 로컬 Mac에서 수행해 빌드 동안 개발이 멈추던 문제',
-          'Fastlane 배포를 self-hosted GitHub Actions로 옮기고, 심사 제출과 환경별 배포를 2단계 워크플로로 분리',
-          '수작업 4개를 자동화해 main 머지 한 번으로 Production 심사와 Dev·Staging·Pre-Production 배포를 표준화, 배포마다 묶여 있던 **1시간**을 개발 시간으로 회수',
+          '개발자 Mac에서 돌리던 Fastlane을 GitHub Actions로 옮겨 같은 커밋으로 App Store 심사 제출과 **세 테스트 환경** 배포를 자동화',
+          '환경별 Bundle ID를 분리해 한 기기에서 여러 버전을 비교할 수 있게 하고, 진행 상황을 Slack으로 공유',
         ],
       },
       {
@@ -111,12 +125,8 @@ export const experiences: Experience[] = [
         ],
       },
       {
-        title: '사용자 행동 로그 API 422 에러 해결',
-        points: ['콜드 스타트 시점의 세션 식별자 문제를 원인으로 찾아 수정, 하루 **50만 건 이상** 발생하던 422 에러를 **0건**으로'],
-      },
-      {
-        title: '탈퇴 방어 플로우 iOS 선배포',
-        points: ['탈퇴 사유 선택과 방어 안내 화면을 iOS에 단독으로 설계·개발해 먼저 배포, 탈퇴 중단율 7.85% → 9.43% (**+1.58%p**)'],
+        title: '실험 데이터 누락 원인 분석과 팀 가이드 작성',
+        points: ['재주문 A/B 테스트에서 실험군이 보이지 않는 원인을 GA 맞춤 측정기준 설정에서 찾아, 다음 실험 전에 팀이 확인할 등록 절차를 문서화'],
       },
       {
         title: 'AI 기반 개발 워크플로 설계',
@@ -126,7 +136,7 @@ export const experiences: Experience[] = [
         ],
       },
     ],
-    stack: ['Swift Concurrency', 'UIKit', 'SwiftUI', 'RxSwift', 'Tuist', 'Fastlane', 'GitHub Actions'],
+    stack: ['Swift Concurrency', 'UIKit', 'SwiftUI', 'TCA', 'RxSwift', 'Swift Testing', 'Tuist', 'Fastlane', 'GitHub Actions'],
   },
 ]
 
