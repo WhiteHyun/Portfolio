@@ -176,3 +176,17 @@ test('모바일에서 국문 사례와 영문판을 같은 주제로 오갈 수 
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://whitehyun.com${path}`)
   }
 })
+
+test('한영 홈과 이력서, 경력기술서 및 영문 PDF가 같은 LinkedIn 프로필을 가리킨다', async ({ page }) => {
+  const profile = 'https://www.linkedin.com/in/seunghyun-hong-a09068204/'
+  await page.setViewportSize({ width: 320, height: 800 })
+  for (const path of ['/', '/ko/', '/en/cv/', '/resume/', '/resume/platform/', '/resume/product/', '/career/']) {
+    await page.goto(path)
+    const link = page.getByRole('main').getByRole('link', { name: 'LinkedIn', exact: true })
+    await expect(link).toBeVisible()
+    await expect(link).toHaveAttribute('href', profile)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), path).toBeLessThanOrEqual(320)
+  }
+  const pdf = await page.request.get('/resume.pdf')
+  expect((await pdf.body()).toString('latin1')).toContain(`/URI (${profile})`)
+})

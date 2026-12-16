@@ -34,6 +34,7 @@ export default function CvEnPage() {
           <a href={`mailto:${site.email}`}>{site.email}</a>
           <a href={site.url}>{new URL(site.url).hostname}</a>
           <a href={site.links.github}>github.com/{site.handle}</a>
+          <a href={site.links.linkedin} rel="me">LinkedIn</a>
         </div>
         <p>{cvEn.intro}</p>
       </header>

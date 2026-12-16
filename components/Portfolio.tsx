@@ -1,5 +1,5 @@
 import { GeistSans } from 'geist/font/sans'
-import { IconArrowRight, IconArrowUpRight, IconBrandGithub, IconChevronDown, IconFileText, IconMail, IconMapPin } from '@tabler/icons-react'
+import { IconArrowRight, IconArrowUpRight, IconBrandGithub, IconBrandLinkedin, IconChevronDown, IconFileText, IconMail, IconMapPin } from '@tabler/icons-react'
 import { cvEn } from '../content/cv-en'
 import { engineeringStories } from '../content/engineering'
 import { experiences, intro } from '../content/resume'
@@ -58,6 +58,7 @@ export function Portfolio({ locale }: { locale: 'en' | 'ko' }) {
               <IconArrowUpRight size={17} aria-hidden />
             </a>
             <a href={site.links.github} aria-label="GitHub" title="GitHub"><IconBrandGithub size={24} aria-hidden /></a>
+            <a href={site.links.linkedin} aria-label="LinkedIn" title="LinkedIn" rel="me"><IconBrandLinkedin size={24} aria-hidden /></a>
             <a href={`mailto:${site.email}`} aria-label={en ? 'Email' : '이메일'} title={site.email}><IconMail size={24} aria-hidden /></a>
           </div>
         </header>

@@ -42,6 +42,9 @@ export function ResumeDocument({ variant }: { variant: ResumeVariant }) {
             <a href={site.links.github}>github.com/{site.handle}</a>
           </li>
           <li>
+            <a href={site.links.linkedin} rel="me">LinkedIn</a>
+          </li>
+          <li>
             <a href={site.url}>{site.url.replace('https://', '')}</a>
           </li>
         </ul>

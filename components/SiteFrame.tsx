@@ -39,6 +39,7 @@ export function SiteFrame({ children }: { children: React.ReactNode }) {
           <span className="site-footer-links">
             <a href={`mailto:${site.email}`}>Email</a>
             <a href={site.links.github}>GitHub</a>
+            <a href={site.links.linkedin} rel="me">LinkedIn</a>
             <a href="/rss.xml">RSS</a>
           </span>
         </footer>

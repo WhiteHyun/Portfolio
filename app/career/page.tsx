@@ -46,6 +46,9 @@ export default async function CareerPage() {
             <a href={site.links.github}>github.com/{site.handle}</a>
           </li>
           <li>
+            <a href={site.links.linkedin} rel="me">LinkedIn</a>
+          </li>
+          <li>
             <a href={`${site.url}/resume/`}>{site.url.replace('https://', '')}/resume</a>
           </li>
         </ul>
