@@ -9,7 +9,7 @@ export type ThemeChoice = 'system' | 'light' | 'dark'
 
 export const THEME_STORAGE_KEY = 'theme'
 
-export const themeInitScript = `(function(){try{var t=localStorage.getItem('${THEME_STORAGE_KEY}');if(t==='light'||t==='dark'){document.documentElement.dataset.seedColorMode=t+'-only'}}catch(e){}})()`
+export const themeInitScript = `(function(){try{var t=localStorage.getItem('${THEME_STORAGE_KEY}');if(t==='light'||t==='dark'||t==='system'){document.documentElement.dataset.seedColorMode=t==='system'?t:t+'-only'}}catch(e){}})()`
 
 const options: { value: ThemeChoice; label: string; icon: React.ReactNode }[] = [
   {
@@ -47,33 +47,34 @@ function apply(choice: ThemeChoice) {
   const root = document.documentElement
   root.dataset.seedColorMode = choice === 'system' ? 'system' : `${choice}-only`
   try {
-    if (choice === 'system') localStorage.removeItem(THEME_STORAGE_KEY)
-    else localStorage.setItem(THEME_STORAGE_KEY, choice)
+    localStorage.setItem(THEME_STORAGE_KEY, choice)
   } catch {
     // 저장소를 못 쓰는 환경(사생활 보호 모드 등)에서는 이번 방문에만 적용합니다.
   }
 }
 
-export function ThemeToggle() {
-  const [choice, setChoice] = useState<ThemeChoice>('system')
+const english = { system: 'System', light: 'Light', dark: 'Dark' }
+
+export function ThemeToggle({ locale = 'ko' }: { locale?: 'en' | 'ko' }) {
+  const [choice, setChoice] = useState<ThemeChoice>('dark')
 
   useEffect(() => {
     try {
       const saved = localStorage.getItem(THEME_STORAGE_KEY)
-      if (saved === 'light' || saved === 'dark') setChoice(saved)
+      if (saved === 'system' || saved === 'light' || saved === 'dark') setChoice(saved)
     } catch {}
   }, [])
 
   return (
-    <div className="theme-toggle" role="group" aria-label="화면 테마">
+    <div className="theme-toggle" role="group" aria-label={locale === 'en' ? 'Theme' : '화면 테마'}>
       {options.map((o) => (
         <button
           key={o.value}
           type="button"
           className="theme-toggle-button"
           aria-pressed={choice === o.value}
-          aria-label={o.label}
-          title={o.label}
+          aria-label={locale === 'en' ? english[o.value] : o.label}
+          title={locale === 'en' ? english[o.value] : o.label}
           onClick={() => {
             setChoice(o.value)
             apply(o.value)

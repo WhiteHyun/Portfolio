@@ -236,57 +236,7 @@ h3 {
   text-decoration: none;
 }
 
-/* ── Hero ───────────────────────────────────────────── */
-.hero {
-  margin-bottom: 3.5rem;
-}
-
-.hero-name {
-  margin: 0;
-  font-size: 2rem;
-  font-weight: 700;
-}
-
-.hero-role {
-  margin: 0.25rem 0 0;
-  color: var(--text-muted);
-}
-
-.hero-intro {
-  margin: 1.25rem 0 0;
-  font-size: var(--t6);
-}
-
-.hero-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.25rem;
-  margin: 1.25rem 0 0;
-  font-size: var(--t4);
-}
-
 /* ── Sections & rows (experience, projects) ─────────── */
-.section {
-  margin-top: 3.5rem;
-}
-
-.section-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 1.25rem;
-}
-
-.section-title {
-  margin: 0;
-  font-size: var(--t3);
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-faint);
-}
-
 .section-more {
   font-size: var(--t4);
   color: var(--text-muted);
@@ -319,11 +269,6 @@ h3 {
   margin: 0;
   font-size: var(--t6);
   font-weight: 600;
-}
-
-.row-note {
-  color: var(--text-muted);
-  font-weight: 400;
 }
 
 .row-link {
@@ -386,12 +331,6 @@ h3 {
 
 .row-desc {
   margin: 0.25rem 0 0;
-  color: var(--text-muted);
-}
-
-.row-highlights {
-  margin: 0.5rem 0 0;
-  padding-left: 1.1rem;
   color: var(--text-muted);
 }
 
@@ -995,72 +934,6 @@ h3 {
 
 .cv-alt a {
   color: var(--accent-text);
-}
-
-/* 영문 CV: 날짜를 왼쪽에 두는 표 형식 */
-.cven-rows {
-  display: grid;
-  gap: 0.9rem;
-}
-
-.cven-row {
-  display: grid;
-  grid-template-columns: 9.5rem minmax(0, 1fr);
-  gap: 1rem;
-}
-
-.cven-date {
-  margin: 0;
-  color: var(--text-faint);
-  font-size: var(--t4);
-  white-space: nowrap;
-}
-
-.cven-title {
-  margin: 0;
-  font-weight: 700;
-}
-
-.cven-title a {
-  color: inherit;
-}
-
-.cven-note {
-  margin: 0.2rem 0 0;
-  color: var(--text-muted);
-  font-size: 0.9em;
-}
-
-.cven-org {
-  color: var(--text-muted);
-  font-weight: 400;
-}
-
-.cven .cv-points {
-  margin-top: 0.35rem;
-}
-
-@media (max-width: 40rem) {
-  .cven-row {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.15rem;
-  }
-}
-
-@media print {
-  .cven-row {
-    grid-template-columns: 30mm minmax(0, 1fr);
-    gap: 4mm;
-    break-inside: avoid;
-  }
-
-  .cven-date {
-    font-size: 9pt;
-  }
-
-  .cven-rows {
-    gap: 2.5mm;
-  }
 }
 
 /* 경력기술서 */

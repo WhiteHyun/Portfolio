@@ -1,5 +1,4 @@
 import Link from 'next/link'
-import type { Experience } from '../content/resume'
 import type { PostMeta, ProjectMeta } from '../lib/content'
 import { formatDate } from '../lib/content'
 
@@ -20,45 +19,17 @@ export function AppIcon({ src, size }: { src?: string; size: number }) {
   return <img src={src} alt="" width={size} height={size} className="app-icon" loading="lazy" />
 }
 
-export function Screenshots({ items, title }: { items: string[]; title: string }) {
+export function Screenshots({ items, title, en = false }: { items: string[]; title: string; en?: boolean }) {
   if (items.length === 0) return null
   return (
-    <ul className="screens" aria-label={`${title} 스크린샷`}>
+    <ul className="screens" aria-label={en ? `${title} screenshots` : `${title} 스크린샷`}>
       {items.map((src, i) => (
         <li key={src}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={src} alt={`${title} 화면 ${i + 1}`} width={300} height={650} loading="lazy" />
+          <img src={src} alt={en ? `${title}, screen ${i + 1}` : `${title} 화면 ${i + 1}`} width={300} height={650} loading="lazy" />
         </li>
       ))}
     </ul>
-  )
-}
-
-export function Section({
-  id,
-  title,
-  more,
-  children,
-}: {
-  id: string
-  title: string
-  more?: { href: string; label: string }
-  children: React.ReactNode
-}) {
-  return (
-    <section className="section" aria-labelledby={`${id}-title`}>
-      <div className="section-head">
-        <h2 id={`${id}-title`} className="section-title">
-          {title}
-        </h2>
-        {more && (
-          <Link href={more.href} className="section-more">
-            {more.label} →
-          </Link>
-        )}
-      </div>
-      {children}
-    </section>
   )
 }
 
@@ -70,45 +41,6 @@ export function Rich({ text }: { text: string }) {
         part.startsWith('**') && part.endsWith('**') ? <strong key={i}>{part.slice(2, -2)}</strong> : part,
       )}
     </>
-  )
-}
-
-export function ExperienceList({ items }: { items: Experience[] }) {
-  return (
-    <ol className="rows">
-      {items.map((e) => (
-        <li key={`${e.company}-${e.start}`} className="row">
-          <p className="row-meta">
-            {e.start} – {e.end ?? '현재'}
-          </p>
-          <div className="row-body">
-            <h3 className="row-title">
-              {e.slug ? (
-                <Link href={`/experience/${e.slug}/`} className="row-link">
-                  {e.role} · {e.company}
-                </Link>
-              ) : (
-                <>
-                  {e.role} · {e.company}
-                </>
-              )}
-              {e.companyNote && <span className="row-note"> ({e.companyNote})</span>}
-            </h3>
-            <p className="row-desc">{e.summary}</p>
-            {e.highlights && e.highlights.length > 0 && (
-              <ul className="row-highlights">
-                {e.highlights.map((h) => (
-                  <li key={h.title}>
-                    {e.slug && h.topic ? <Link href={`/experience/${e.slug}/${h.topic}/`}>{h.title}</Link> : h.title}
-                  </li>
-                ))}
-              </ul>
-            )}
-            <Tags items={e.stack ?? []} />
-          </div>
-        </li>
-      ))}
-    </ol>
   )
 }
 

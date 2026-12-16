@@ -103,7 +103,7 @@ function toProjectMeta(slug: string, data: Record<string, any>): ProjectMeta {
     slug,
     title: data.title ?? slug,
     summary: data.summary ?? '',
-    period: data.period ?? '',
+    period: String(data.period ?? ''),
     role: data.role ?? '',
     stack: data.stack ?? [],
     links: Object.entries(data.links ?? {}).map(([label, href]) => ({ label, href: String(href) })),

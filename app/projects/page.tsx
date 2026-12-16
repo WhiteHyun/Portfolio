@@ -4,7 +4,7 @@ import { ProjectList } from '../../components/sections'
 
 export const metadata: Metadata = {
   title: 'Projects',
-  alternates: { canonical: '/projects/' },
+  alternates: { canonical: '/projects/', languages: { en: '/en/projects/', ko: '/projects/' } },
 }
 
 export default function ProjectsPage() {

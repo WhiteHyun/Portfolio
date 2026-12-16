@@ -1,68 +1,79 @@
-// English CV for Germany/EU applications (tabular Lebenslauf style: dates on the left, newest first,
-// no photo, up to 2 pages). Facts mirror content/resume.ts — update both when something changes.
-
-export interface CvRow {
-  date: string
-  title: string
-  org?: string
-  url?: string
-  lines?: string[]
-  /** One line under the title, for dates that need context */
-  note?: string
-  /** Supporting document, linked after the row */
-  proof?: { label: string; url: string }
-}
-
+// Shared by the English portfolio, printable CV and /resume.pdf.
+// After editing, run npm run resume to rebuild the PDF from the static export.
 export const cvEn = {
-  role: 'iOS Developer',
-  profile:
-    'iOS developer at PassOrder, a Korean coffee pre-order app (App Store ★4.9, 41k ratings). I work on payment and account flows, and on the shared foundations other features rely on: authentication sessions, the release pipeline and feature modules. I automate repetitive team work, and I build my own developer tools.',
-  experience: [
+  intro: 'I build payment and account features for PassOrder, a coffee ordering app in South Korea. I also built Lens, a macOS proxy for debugging network traffic.',
+  company: 'Paytalab',
+  product: 'PassOrder',
+  date: 'Dec 2024 – Present',
+  url: 'https://apps.apple.com/kr/app/id1350702018',
+  achievements: [
     {
-      date: '12/2024 – present',
-      title: 'iOS Developer',
-      org: 'Paytalab (PassOrder)',
-      url: 'https://apps.apple.com/kr/app/id1350702018',
-      lines: [
-        'Cut weekly iOS authorization failures from **492 to 42** (9 weeks after release) by routing the legacy and new network layers through one actor-based gate: each request declares the session it needs, and token recovery runs once (single-flight). The first release caused a logout regression; I reverted it the next day, fixed it with regression tests and re-released.',
-        'Moved releases from developers’ Macs to self-hosted GitHub Actions. One merge to main now submits the build for App Store review and ships Develop, Staging and Pre-Production builds to TestFlight and Firebase App Distribution — 4 manual steps removed and about **1 hour** per release returned to development.',
-        'Extracted card OCR (SwiftUI, Vision, Luhn check) into a standalone TCA feature module while the team moved from a monolith to micro-features; embedded it in the UIKit payment flow via UIHostingController at **3 entry points**, injecting logging through a protocol to avoid a circular dependency.',
-        'Fixed a cold-start session identifier bug that caused **500k+** HTTP 422 errors per day on the user-event logging API, bringing them to zero.',
-        'Designed and shipped an iOS-first account-deletion retention flow; the deletion abort rate rose from 7.85% to 9.43% (**+1.58 pp**).',
-        'Built an AI-assisted development workflow (requirements and design docs from specs, Figma and API specs; parallel review of code, crash risk and completeness; PR–Jira sync) now used by the whole iOS and Android team.',
-      ],
+      topic: 'auth-session',
+      title: 'How I reduced authorization failures on iOS',
+      summary: 'Cut weekly authorization failures from **492 to 42**.',
+      detail: 'Cut weekly authorization failures from **492 to 42** in nine weeks. Routed both networking stacks through a Swift actor that checks session requirements and combines concurrent token refreshes. Added regression tests after rolling back a release that logged users out.',
     },
-  ] as CvRow[],
-  skills: ['Swift', 'Swift Concurrency', 'UIKit', 'SwiftUI', 'TCA', 'RxSwift', 'Tuist', 'SwiftNIO', 'Fastlane', 'GitHub Actions'],
+    {
+      topic: 'release-pipeline',
+      title: 'Moving iOS releases off developers’ Macs',
+      summary: 'Saved **about an hour per release** by automating distribution.',
+      detail: 'Saved **about an hour per release** by moving Fastlane to GitHub Actions. Merging to main submits the app for review and distributes builds to three test environments.',
+    },
+    {
+      topic: 'card-ocr',
+      title: 'Adding SwiftUI card scanning to a UIKit app',
+      summary: 'Added SwiftUI card scanning to **3 payment entry points**.',
+      detail: 'Integrated a SwiftUI card scanner at **three entry points** in a UIKit payment flow. Packaged Vision OCR and Luhn validation in a reusable TCA module.',
+    },
+  ],
+  otherWork: [
+    'Fixed a session identifier bug at cold start, reducing daily HTTP 422 errors on the analytics API from **over 500,000 to zero**.',
+    'Designed and shipped an account deletion flow on iOS. The share of users who stopped before deleting their account rose from **7.85% to 9.43%**.',
+    'Built an AI-assisted workflow for the iOS and Android teams to turn specs into implementation plans, review changes for crash risks and keep Jira in sync with pull requests.',
+  ],
+  skills: [
+    ['iOS and macOS', 'Swift, Swift Concurrency, UIKit, SwiftUI, TCA, RxSwift, SwiftNIO'],
+    ['Build and release', 'Tuist, Fastlane, GitHub Actions, TestFlight, Firebase App Distribution'],
+  ],
   projects: [
     {
-      date: '04/2026 – present',
-      title: 'Lens',
-      org: 'macOS HTTP/HTTPS debugging proxy for use with AI coding agents — lens.whitehyun.com',
-      url: 'https://lens.whitehyun.com',
-      lines: [
-        'HTTP/HTTPS proxy on SwiftNIO with TLS interception to capture requests and responses live.',
-        'Rule engine for Map Local rules to reproduce delays, error codes and empty responses without a backend; privileged networking split into an XPC helper.',
-        'Used at work in QA to reproduce error cases and a token-refresh race.',
-      ],
+      slug: 'lens',
+      summary: 'A macOS proxy for debugging HTTP and HTTPS traffic.',
+      detail: 'Built a macOS debugging proxy with SwiftNIO. Its rule engine simulates latency, errors and empty responses without a live backend. I used it in QA to reproduce a race during token refresh. A separate XPC helper handles privileged network operations.',
     },
-    { date: '10/2026 – present', title: 'JLPT+', org: 'Vocabulary review app for Korean JLPT learners (App Store)', url: 'https://whitehyun.com/projects/jlpt-plus/' },
-    { date: '10/2022 – present', title: 'Flip Clock', org: 'Flip clock app that turns old iPhones and iPads into desk clocks (App Store)', url: 'https://whitehyun.com/projects/flip-clock/' },
-    { date: '11/2023 – 12/2023', title: 'WeTri', org: 'Workout app with real-time random matching — Naver Boostcamp team project (3 iOS, 2 BE)', url: 'https://whitehyun.com/projects/wetri/' },
-    { date: '05/2023 – present', title: 'PyeonHaeng', org: 'iOS app collecting convenience-store promotions in one place (3 iOS)', url: 'https://whitehyun.com/projects/pyeonhaeng/' },
-    { date: '08/2024', title: 'DTOMacro', org: 'Open-source Swift macro that reduces JSON parsing code for API models', url: 'https://github.com/WhiteHyun/DTOMacro' },
-  ] as CvRow[],
+    {
+      slug: 'jlpt-plus',
+      summary: 'Spaced repetition for Japanese vocabulary.',
+      detail: 'Built a vocabulary app for Korean learners of Japanese. It schedules reviews for 7,705 words across five JLPT levels and sets daily goals based on the exam date.',
+    },
+    {
+      slug: 'flip-clock',
+      summary: 'A desk clock for older iPhones and iPads.',
+      detail: 'Launched an iPhone and iPad desk clock in 2022. Added focus timers, Live Activities, Home Screen widgets and in-app purchases with StoreKit.',
+    },
+    {
+      slug: 'wetri',
+      summary: 'Live workout races with HealthKit and WebSockets.',
+      detail: 'Built real-time workout sessions using HealthKit and WebSockets in a five-person team. Set up Tuist and CI. Our team measured an 80% reduction in feature build time using standalone demo apps.',
+    },
+    {
+      slug: 'dtomacro',
+      summary: 'An open-source Swift macro for JSON decoding.',
+      detail: 'Published a Swift macro that generates CodingKeys and JSON decoding code.',
+    },
+  ],
+  additionalProjects: {
+    pyeonhaeng: 'An iOS app that collects convenience store promotions. Our three-person team used Swift packages for shared UI and URLProtocol to test screens with local JSON before the API was ready.',
+    'next-turn': 'A board game timer for two to eight players. A tap starts the next turn, with a two-second undo window and sound and haptic alerts.',
+    plub: 'A community app for organizing meetups. Our iOS team separated view model inputs and outputs to test app logic without UIKit.',
+    'xcode-ps-template': 'A shell script that creates Xcode source files for coding problems from LeetCode, Programmers and Baekjoon.',
+  } as Record<string, string>,
   education: [
-    { date: '03/2016 – 02/2025', title: 'B.S. in Computer Science and Engineering', org: 'Incheon National University, South Korea', note: 'Studied until mid-2017, then mandatory military service (discharged 04/2019). Returned 09/2019, completed coursework 12/2022, degree conferred 02/2025.' },
-    { date: '07/2023 – 12/2023', title: 'Naver Boostcamp Web·Mobile, 8th cohort — iOS track', org: 'Completed challenge and membership phases' },
-  ] as CvRow[],
+    { title: 'Incheon National University', degree: 'B.S. in Computer Science and Engineering', date: 'Feb 2025' },
+    { title: 'NAVER Boostcamp', degree: 'Web & Mobile, iOS track, 8th cohort', date: 'Jul – Dec 2023' },
+  ],
   awards: [
-    { date: '2021', title: 'Gold Prize, CSE Graduation Project Exhibition', org: '2nd of 53 teams, Incheon National University' },
-    { date: '2021', title: 'Silver Prize, INU Code Festival 2021', org: '4th of 59 participants' },
-  ] as CvRow[],
-  languages: [
-    { date: 'Korean', title: 'Native' },
-    { date: 'Japanese', title: 'Advanced — fluent conversation', org: 'JLPT N3, top 9% (01/2025)', proof: { label: 'Certificate (PDF)', url: 'https://whitehyun.com/files/jlpt-n3-certificate.pdf' } },
-    { date: 'English', title: 'Conversational — everyday conversation' },
-  ] as CvRow[],
+    'Gold Prize, CSE Graduation Project Exhibition (2nd of 53 teams)',
+    'Silver Prize, INU Code Festival (4th of 59 participants)',
+  ],
 }

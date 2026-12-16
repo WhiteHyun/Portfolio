@@ -2,14 +2,46 @@ import { expect, test } from '@playwright/test'
 
 test('홈에 소개, 경력, 프로젝트, 글 섹션이 보인다', async ({ page }) => {
   await page.goto('/')
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('홍승현')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName('SeungHyun Hong')
+  await expect(page.locator('.profile-impact')).toContainText('492 to 42')
+  await expect(page.getByRole('link', { name: 'Email' })).toHaveAttribute('href', /^mailto:/)
   for (const name of ['Experience', 'Projects', 'Writing']) {
     await expect(page.getByRole('heading', { level: 2, name })).toBeVisible()
   }
 })
 
-test('프로젝트 상세 페이지로 이동할 수 있다', async ({ page }) => {
+test('영문 포트폴리오에서 프로젝트의 구현 내용과 배포 링크를 읽을 수 있다', async ({ page }) => {
   await page.goto('/')
+  await page.getByRole('link', { name: 'Lens', exact: true }).click()
+  await expect(page).toHaveURL(/\/en\/projects\/#lens$/)
+  await expect(page.locator('#lens')).toContainText('SwiftNIO')
+  await expect(page.locator('#lens').getByRole('link', { name: /Website/ })).toHaveAttribute('href', 'https://lens.whitehyun.com')
+  await expect(page.locator('.project-index section')).toHaveCount(9)
+})
+
+test('홈과 영문 CV에서 같은 한 페이지 PDF를 제공한다', async ({ page }) => {
+  await page.goto('/')
+  const resume = page.getByRole('link', { name: 'Resume', exact: true })
+  await expect(resume).toHaveAttribute('href', '/resume.pdf')
+  const pdf = await page.request.get('/resume.pdf')
+  expect(pdf.headers()['content-type']).toContain('application/pdf')
+  expect((await pdf.body()).toString('latin1').match(/\/Type\s*\/Page\b/g)).toHaveLength(1)
+  await page.getByRole('link', { name: 'Full CV' }).click()
+  await expect(page).toHaveURL(/\/en\/cv\/$/)
+  const download = page.getByRole('link', { name: 'Download PDF' })
+  await expect(download).toHaveAttribute('href', '/resume.pdf')
+  await page.emulateMedia({ media: 'print' })
+  await expect(download).toBeHidden()
+  await expect(page.locator('.site-header')).toBeHidden()
+  await expect(page.locator('.english-resume h1')).toBeVisible()
+})
+
+test('한국어 홈으로 전환해 프로젝트 상세 페이지로 이동할 수 있다', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('link', { name: '한국어' }).click()
+  await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName('홍승현')
+  await expect(page.getByRole('link', { name: '이력서' })).toHaveAttribute('href', '/resume/')
+  await expect(page.getByRole('link', { name: 'English' })).toHaveAttribute('href', '/')
   await page.getByRole('link', { name: 'WeTri' }).first().click()
   await expect(page).toHaveURL(/\/projects\/wetri\/$/)
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('WeTri')
@@ -29,7 +61,7 @@ test('초안 글은 프로덕션 빌드에 노출되지 않는다', async ({ pag
 
 test('모바일 폭에서 가로 스크롤이 생기지 않는다', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 })
-  for (const path of ['/', '/resume/', '/projects/wetri/']) {
+  for (const path of ['/', '/ko/', '/en/cv/', '/en/projects/', '/resume/', '/projects/wetri/']) {
     await page.goto(path)
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)
     expect(overflow, path).toBe(false)
@@ -38,12 +70,15 @@ test('모바일 폭에서 가로 스크롤이 생기지 않는다', async ({ pag
 
 test('테마 토글로 다크를 고르면 새로고침 후에도 유지된다', async ({ page }) => {
   await page.goto('/')
-  await page.getByRole('button', { name: '다크' }).click()
+  await page.getByRole('button', { name: 'Light' }).click()
+  await expect(page.locator('html')).toHaveAttribute('data-seed-color-mode', 'light-only')
+  await page.getByRole('button', { name: 'Dark' }).click()
   await expect(page.locator('html')).toHaveAttribute('data-seed-color-mode', 'dark-only')
   await page.reload()
   await expect(page.locator('html')).toHaveAttribute('data-seed-color-mode', 'dark-only')
-  await expect(page.getByRole('button', { name: '다크' })).toHaveAttribute('aria-pressed', 'true')
-  await page.getByRole('button', { name: '시스템 설정' }).click()
+  await expect(page.getByRole('button', { name: 'Dark' })).toHaveAttribute('aria-pressed', 'true')
+  await page.getByRole('button', { name: 'System' }).click()
+  await page.reload()
   await expect(page.locator('html')).toHaveAttribute('data-seed-color-mode', 'system')
 })
 

@@ -6,7 +6,7 @@ import { experiences } from '../content/resume'
 export const dynamic = 'force-static'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages = ['', '/projects/', '/blog/', '/resume/', '/career/', '/en/cv/'].map((p) => ({ url: `${site.url}${p || '/'}` }))
+  const pages = ['', '/ko/', '/en/projects/', '/projects/', '/blog/', '/resume/', '/career/', '/en/cv/'].map((p) => ({ url: `${site.url}${p || '/'}` }))
   const projects = getProjects().map((p) => ({ url: `${site.url}/projects/${p.slug}/` }))
   const posts = getPosts().map((p) => ({ url: `${site.url}/blog/${p.slug}/`, lastModified: p.date }))
   const experience = getExperienceSlugs().map((slug) => ({ url: `${site.url}/experience/${slug}/` }))

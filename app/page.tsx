@@ -1,38 +1,21 @@
-import { experiences, intro } from '../content/resume'
-import { getPosts, getProjects } from '../lib/content'
+import type { Metadata } from 'next'
+import { Portfolio } from '../components/Portfolio'
 import { site } from '../lib/site'
-import { ExperienceList, PostList, ProjectList, Section } from '../components/sections'
+
+const title = `${site.nameEn} — ${site.role}`
+const description = 'iOS development at PassOrder, macOS developer tools, and independent apps by SeungHyun Hong.'
+
+export const metadata: Metadata = {
+  title: { absolute: title },
+  description,
+  alternates: {
+    canonical: '/',
+    languages: { en: '/', ko: '/ko/' },
+    types: { 'application/rss+xml': '/rss.xml' },
+  },
+  openGraph: { title, description, url: '/', locale: 'en_US', images: ['/images/seoul.webp'] },
+}
 
 export default function Home() {
-  const projects = getProjects().filter((p) => p.featured)
-  const posts = getPosts().slice(0, 5)
-
-  return (
-    <>
-      <section className="hero">
-        <h1 className="hero-name">{site.name}</h1>
-        <p className="hero-role">
-          {site.role} · {experiences[0]?.companyNote ?? experiences[0]?.company}
-        </p>
-        <p className="hero-intro">{intro}</p>
-        <p className="hero-links">
-          <a href={`mailto:${site.email}`}>{site.email}</a>
-          <a href={site.links.github}>GitHub</a>
-          <a href="/resume/">이력서</a>
-        </p>
-      </section>
-
-      <Section id="experience" title="Experience" more={{ href: '/resume/', label: '이력서 전체' }}>
-        <ExperienceList items={experiences} />
-      </Section>
-
-      <Section id="projects" title="Projects" more={{ href: '/projects/', label: '모든 프로젝트' }}>
-        <ProjectList items={projects} />
-      </Section>
-
-      <Section id="writing" title="Writing" more={posts.length > 0 ? { href: '/blog/', label: '모든 글' } : undefined}>
-        <PostList items={posts} />
-      </Section>
-    </>
-  )
+  return <Portfolio locale="en" />
 }

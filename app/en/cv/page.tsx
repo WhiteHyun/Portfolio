@@ -1,104 +1,90 @@
 import type { Metadata } from 'next'
-import { cvEn, type CvRow } from '../../../content/cv-en'
+import { GeistSans } from 'geist/font/sans'
+import { IconDownload } from '@tabler/icons-react'
+import { cvEn } from '../../../content/cv-en'
+import { languages } from '../../../content/resume'
+import { getProjects } from '../../../lib/content'
 import { site } from '../../../lib/site'
 import { Rich } from '../../../components/sections'
-import { PrintButton } from '../../../components/PrintButton'
+import './resume.css'
+
+const title = `${site.nameEn} — ${site.role} Resume`
 
 export const metadata: Metadata = {
-  title: 'CV (English)',
-  description: `${site.nameEn} — ${cvEn.role} CV`,
-  alternates: { canonical: '/en/cv/' },
+  title: { absolute: title },
+  description: cvEn.intro,
+  alternates: { canonical: '/en/cv/', languages: { en: '/en/cv/', ko: '/resume/' } },
+  openGraph: { title, description: cvEn.intro, locale: 'en_US', url: '/en/cv/' },
 }
 
-function Rows({ rows }: { rows: CvRow[] }) {
-  return (
-    <div className="cven-rows">
-      {rows.map((r) => (
-        <div key={`${r.date}-${r.title}`} className="cven-row">
-          <p className="cven-date">{r.date}</p>
-          <div>
-            <p className="cven-title">
-              {r.url ? <a href={r.url}>{r.title}</a> : r.title}
-              {r.org && <span className="cven-org"> — {r.org}</span>}
-              {r.proof && (
-                <span className="cven-org">
-                  {' · '}
-                  <a href={r.proof.url} target="_blank" rel="noopener">
-                    {r.proof.label} ↗
-                  </a>
-                </span>
-              )}
-            </p>
-            {r.note && <p className="cven-note">{r.note}</p>}
-            {r.lines && (
-              <ul className="cv-points">
-                {r.lines.map((l) => (
-                  <li key={l}>
-                    <Rich text={l} />
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-        </div>
-      ))}
-    </div>
-  )
-}
-
-function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
-  return (
-    <section className="cv-section" aria-labelledby={id}>
-      <h2 id={id} className="cv-heading">
-        {title}
-      </h2>
-      {children}
-    </section>
-  )
-}
-
-// 독일·EU 지원용 영문 CV: 날짜를 왼쪽에 두는 표 형식, 최신순, 사진 없음, 최대 2페이지.
 export default function CvEnPage() {
+  const projects = getProjects()
+  const certificate = languages.find((item) => item.name === '일본어')?.proofUrl
   return (
-    <article className="cv cven" lang="en">
-      <header className="cv-header">
-        <div className="cv-identity">
-          <h1 className="cv-name">{site.nameEn}</h1>
-          <p className="cv-role">{cvEn.role}</p>
+    <article className={`english-resume ${GeistSans.className}`} lang="en">
+      <nav aria-label="Resume options">
+        <a href="/resume/" lang="ko">한국어 이력서</a>
+        <a href="/resume.pdf" download="SeungHyun-Hong-iOS-Developer.pdf"><IconDownload size={17} aria-hidden /> Download PDF</a>
+      </nav>
+      <header>
+        <h1>{site.nameEn}</h1>
+        <div className="contact-line">
+          <span>{site.role}</span>
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+          <a href={site.url}>{new URL(site.url).hostname}</a>
+          <a href={site.links.github}>github.com/{site.handle}</a>
         </div>
-        <PrintButton label="Save as PDF" />
-        <ul className="cv-contact">
-          <li>
-            <a href={`mailto:${site.email}`}>{site.email}</a>
-          </li>
-          <li>
-            <a href={site.links.github}>github.com/{site.handle}</a>
-          </li>
-          <li>
-            <a href={site.url}>{site.url.replace('https://', '')}</a>
-          </li>
-        </ul>
-        <p className="cv-intro">{cvEn.profile}</p>
+        <p>{cvEn.intro}</p>
       </header>
-
-      <Section id="en-experience" title="Work Experience">
-        <Rows rows={cvEn.experience} />
-      </Section>
-      <Section id="en-skills" title="Skills">
-        <p className="cv-stack">{cvEn.skills.join(' · ')}</p>
-      </Section>
-      <Section id="en-projects" title="Selected Projects">
-        <Rows rows={cvEn.projects} />
-      </Section>
-      <Section id="en-education" title="Education">
-        <Rows rows={cvEn.education} />
-      </Section>
-      <Section id="en-awards" title="Awards">
-        <Rows rows={cvEn.awards} />
-      </Section>
-      <Section id="en-languages" title="Languages">
-        <Rows rows={cvEn.languages} />
-      </Section>
+      <section>
+        <h2>Work Experience</h2>
+        <div className="resume-line">
+          <h3>{cvEn.company} (<a href={cvEn.url}>{cvEn.product}</a>) — {site.role}</h3>
+          <span>{cvEn.date}</span>
+        </div>
+        <ul>
+          {cvEn.achievements.map((item) => (
+            <li key={item.topic}>
+              <Rich text={item.detail} />{' '}
+              <a href={`${site.url}/experience/passorder/${item.topic}/`} hrefLang="ko">Case study (KO)</a>
+            </li>
+          ))}
+          {cvEn.otherWork.map((item) => <li key={item}><Rich text={item} /></li>)}
+        </ul>
+      </section>
+      <section>
+        <h2>Selected Projects</h2>
+        <ul>
+          {cvEn.projects.map(({ slug, detail }) => {
+            const project = projects.find((item) => item.slug === slug)!
+            const url = project.links.find((link) => link.label === 'Website')?.href ?? project.links[0]?.href
+            return (
+              <li key={slug}><strong><a href={url}>{project.title}</a></strong> — {detail}</li>
+            )
+          })}
+        </ul>
+      </section>
+      <section>
+        <h2>Skills</h2>
+        {cvEn.skills.map(([group, skills]) => <p key={group}><strong>{group}</strong> — {skills}</p>)}
+      </section>
+      <section>
+        <h2>Education</h2>
+        {cvEn.education.map((item) => (
+          <div className="resume-line" key={item.title}>
+            <p><strong>{item.title}</strong> — {item.degree}</p>
+            <span>{item.date}</span>
+          </div>
+        ))}
+      </section>
+      <section>
+        <h2>Awards</h2>
+        {cvEn.awards.map((item) => <div className="resume-line" key={item}><p>{item}</p><span>2021</span></div>)}
+      </section>
+      <section>
+        <h2>Languages</h2>
+        <p>Korean (native) · English (conversational) · Japanese (advanced conversation, <a href={certificate && site.url + certificate}>JLPT N3, top 9%, 2025</a>)</p>
+      </section>
     </article>
   )
 }

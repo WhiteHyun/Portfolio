@@ -1,0 +1,55 @@
+.english-resume { line-height: 1.55; }
+.english-resume :is(h1, h2, h3, p, ul) { margin: 0; }
+.english-resume :where(nav, .resume-line) {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.25em 1em;
+  flex-wrap: wrap;
+}
+.english-resume nav { margin-bottom: 2rem; align-items: center; font-size: 0.875rem; }
+.english-resume nav a[download] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  border-radius: 100px;
+  padding: 0.65em 1em;
+  text-decoration: none;
+  color: var(--bg);
+  background: var(--text);
+}
+.english-resume nav a[download]:hover { background: var(--accent-text); }
+.english-resume h1 { text-align: center; font-size: 2.3em; letter-spacing: -0.04em; }
+.contact-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.25em 1em;
+  margin: 0.4em 0 1em;
+  font-size: 0.9em;
+}
+.english-resume a { color: var(--accent-text); }
+.english-resume h2 {
+  font-size: 0.95em;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 0.22em;
+  margin: 2em 0 0.65em;
+}
+.english-resume h3 { font-size: 1.05em; }
+.english-resume ul { padding-left: 1.15em; }
+.english-resume .resume-line + ul { margin-top: 0.4em; }
+.english-resume li + li, .english-resume .resume-line + .resume-line { margin-top: 0.45em; }
+.english-resume .resume-line span { white-space: nowrap; color: var(--text-muted); font-size: 0.94em; }
+@media print {
+  .english-resume { font-size: 9.9pt; line-height: 1.39; font-variant-ligatures: none; }
+  .english-resume nav { display: none; }
+  .english-resume h1 { font-size: 21pt; line-height: 1.15; }
+  .english-resume h2 { margin: 1.15em 0 0.45em; font-size: 10pt; }
+  .english-resume a { color: #124e92; white-space: nowrap; }
+  .english-resume .contact-line { margin: 0.45em 0 0.85em; }
+  .english-resume .contact-line a { color: inherit; }
+  .english-resume li + li, .english-resume .resume-line + .resume-line { margin-top: 0.25em; }
+}

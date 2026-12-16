@@ -1,0 +1,9 @@
+.project-index section {
+  border-top: 1px solid var(--border);
+  padding-block: 2rem 2.75rem;
+}
+.project-index h2 { margin: 0; font-size: 1.35rem; }
+.project-index :is(.tech, .project-title span) { font-size: 0.9rem; color: var(--text-muted); }
+.project-index .screens { margin-bottom: 1rem; }
+.project-index .screens img { width: 9rem; }
+.project-index .facts-links { color: var(--accent-text); font-size: 0.9375rem; }

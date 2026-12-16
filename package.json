@@ -13,10 +13,13 @@
     "dev": "next dev",
     "build": "next build",
     "start": "npx --yes serve@14.2.4 out -l 3000",
-    "test": "playwright test"
+    "test": "playwright test",
+    "resume": "npm run build && node scripts/resume.mjs"
   },
   "dependencies": {
     "@seed-design/css": "^3.2.0",
+    "@tabler/icons-react": "^3.59.0",
+    "geist": "^1.10.0",
     "gray-matter": "^4.0.3",
     "next": "^16.2.1",
     "react": "^19.2.4",
