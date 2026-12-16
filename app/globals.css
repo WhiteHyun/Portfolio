@@ -832,44 +832,27 @@ h3 {
   font-variant-numeric: tabular-nums;
 }
 
-.cv-entry-sub {
-  margin: 0.125rem 0 0;
-  color: var(--text-muted);
-}
-
 .cv-stack {
   margin: 0.25rem 0 0;
-  color: var(--text-faint);
-  font-size: var(--t3);
+  color: var(--text-muted);
+  font-size: 0.9em;
 }
 
 .cv-item {
-  margin-top: 1.125rem;
+  margin-top: 0.875rem;
+  text-wrap: pretty;
+  word-break: keep-all;
 }
 
 .cv-item-title {
+  display: inline;
   margin: 0;
-  font-size: var(--t5);
+  font-size: inherit;
   font-weight: 700;
 }
 
-.cv-points {
-  margin: 0.375rem 0 0;
-  padding-left: 1.1rem;
-  color: var(--text-muted);
-}
-
-.cv-points li + li {
-  margin-top: 0.2rem;
-}
-
-.cv-points strong {
-  color: var(--accent-strong);
-  font-weight: 700;
-}
-
-.cv-entry .cv-points {
-  margin-top: 0.625rem;
+.cv-item-title a {
+  color: var(--accent-text);
 }
 
 .cv-compact {
@@ -878,10 +861,6 @@ h3 {
   margin: 0;
   padding: 0;
   list-style: none;
-}
-
-.cv-entry + .cv-compact {
-  margin-top: 1.5rem;
 }
 
 .cv-compact li {
@@ -893,12 +872,6 @@ h3 {
 
 .cv-compact-main {
   color: var(--text-muted);
-}
-
-.cv-compact-note {
-  display: block;
-  margin-top: 0.15rem;
-  font-size: 0.875em;
 }
 
 .cv-compact-title {
@@ -1067,8 +1040,9 @@ h3 {
     text-decoration: none;
   }
 
-  .cv {
-    --cv-gap: 1.1rem;
+  .cv:not(.career) {
+    --cv-gap: 1.3rem;
+    font-size: 11pt;
   }
 
   .cv-header {
@@ -1088,7 +1062,7 @@ h3 {
 
   .cv-heading {
     margin-bottom: 0.5rem;
-    font-size: 9pt;
+    font-size: 10pt;
     break-after: avoid;
   }
 
@@ -1096,8 +1070,7 @@ h3 {
     font-size: 11.5pt;
   }
 
-  .cv-entry-note,
-  .cv-item-title {
+  .cv-entry-note {
     font-size: 10pt;
   }
 
@@ -1106,7 +1079,8 @@ h3 {
   }
 
   .cv-item {
-    margin-top: 0.6rem;
+    text-wrap: balance;
+    margin-top: 0.8rem;
     break-inside: avoid;
   }
 
@@ -1115,20 +1089,11 @@ h3 {
     break-after: avoid;
   }
 
-  .cv-points li + li {
-    margin-top: 0.1rem;
-  }
-
   .cv-compact {
-    gap: 0.25rem;
+    gap: 0.4rem;
   }
 
   .cv-compact li {
-    break-inside: avoid;
-  }
-
-  /* 프로젝트 항목은 제목과 bullet이 페이지에 갈라지지 않게 */
-  .cv-section[aria-labelledby='cv-projects'] .cv-entry {
     break-inside: avoid;
   }
 

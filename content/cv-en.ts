@@ -2,6 +2,7 @@
 // After editing, run npm run resume to rebuild the PDF from the static export.
 export const cvEn = {
   intro: 'I work on checkout at PassOrder, a Korean coffee ordering app. When a bug is hard to reproduce, I use Lens, a macOS proxy I built to control what the app gets back from the server.',
+  resumeIntro: 'I build checkout and payment features at PassOrder, a coffee ordering app. I also built Lens, a macOS proxy for reproducing network bugs.',
   company: 'Paytalab',
   product: 'PassOrder',
   date: 'Dec 2024 – Present',
@@ -9,35 +10,42 @@ export const cvEn = {
   achievements: [
     {
       topic: 'test-reliability',
+      label: 'Test reliability',
+      brief: 'Fixed **28 tests** without weakening assertions after restoring TCA failure reporting in Swift Testing.',
       title: 'Why a deliberately broken test still passed',
       summary: 'Restored failure reporting for **TCA tests** in staging.',
       detail: 'Found why failing TCA assertions went unreported in Swift Testing. Verified the fix with a deliberately broken test and corrected **28 existing tests** without weakening their checks.',
     },
     {
       topic: 'cart-rules',
+      label: 'Cart pricing',
+      brief: 'Unified discount and option rules across **three cart entry points** and verified them with characterization tests.',
       title: 'Keeping discounts consistent across three ways to order',
       summary: 'Unified discount and option rules across **three cart entry points**.',
       detail: 'Captured discount and option rules in characterization tests before extracting shared cart logic for **three entry points**. Added dessert recommendations and tracked impressions and taps.',
     },
     {
       topic: 'auth-session',
+      label: 'Token refresh',
+      brief: 'Used a Swift actor to prevent duplicate refreshes across two networking stacks. Weekly authorization failures fell from **394 before relaunch to 42 in week nine**.',
       title: 'What I missed in a token refresh rollout',
       summary: 'Coordinated token refresh across **two networking stacks**.',
       detail: 'Used a Swift actor to share one token refresh across two networking stacks. Rolled back a release that signed users out, fixed session detection and added regression tests. Weekly authorization failures fell from **394 before relaunch to 42 in week nine**.',
     },
     {
       topic: 'release-pipeline',
+      label: 'Releases',
+      brief: 'Automated App Store submissions and distribution to **three test environments** with Fastlane and GitHub Actions.',
       title: 'Moving iOS releases off developers’ Macs',
       detail: 'Moved Fastlane to GitHub Actions so the team could submit to the App Store and distribute builds to **three test environments** from the same commit.',
     },
     {
       topic: 'card-ocr',
+      label: 'Card scanning',
+      brief: 'Integrated one SwiftUI scanner into **three UIKit payment flows**, using Vision OCR and Luhn validation.',
       title: 'Adding SwiftUI card scanning to a UIKit app',
       detail: 'Integrated a SwiftUI card scanner into three UIKit payment flows. Packaged Vision OCR and Luhn validation in a reusable TCA module.',
     },
-  ],
-  otherWork: [
-    'Traced missing A/B test groups in Google Analytics to an unregistered custom dimension and documented the setup for future experiments.',
   ],
   skills: [
     ['iOS and macOS', 'Swift, Swift Concurrency, UIKit, SwiftUI, TCA, RxSwift, SwiftNIO'],

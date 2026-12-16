@@ -92,7 +92,7 @@ test('경력기술서·영문 CV·이력서 버전 페이지가 열린다', asyn
     await expect(page.getByRole('heading', { level: 2, name })).toBeVisible()
   }
   await page.goto('/resume/platform/')
-  await expect(page.locator('.cv-item-title').first()).toContainText('인증 세션 Gate')
+  await expect(page.locator('.cv-item-title').first()).toHaveText('토큰 갱신')
   await page.goto('/resume/product/')
   await expect(page.locator('.cv-item-title').first()).toContainText('디저트 추천')
 })
@@ -137,7 +137,20 @@ for (const [path, title, first, cart] of [
   })
 }
 
-const topics = ['test-reliability', 'cart-rules', 'auth-session', 'release-pipeline', 'card-ocr']
+const topics = ['auth-session', 'card-ocr', 'cart-rules', 'test-reliability', 'release-pipeline']
+
+test('한영 이력서에 대표 성과 다섯 개와 프로젝트 세 개가 보인다', async ({ page }) => {
+  for (const path of ['/resume/', '/resume/platform/', '/resume/product/', '/en/cv/']) {
+    await page.goto(path)
+    const en = path === '/en/cv/'
+    const achievements = page.locator(en ? '.english-resume .resume-line + ul li' : '.cv-item')
+    const projects = page.getByRole('heading', { name: /Projects/, level: 2 }).locator('..').locator('li')
+    await expect(achievements).toHaveCount(5)
+    await expect(projects).toHaveCount(3)
+    await expect(projects).toContainText(['Lens', 'JLPT+', 'Flip Clock'])
+    await expect(page.getByRole('article')).not.toContainText('Case study')
+  }
+})
 
 test('영문 홈, CV와 PDF가 동일한 영문 사례 다섯 편으로 연결된다', async ({ page }) => {
   const pdf = (await (await page.request.get('/resume.pdf')).body()).toString('latin1')
@@ -148,7 +161,7 @@ test('영문 홈, CV와 PDF가 동일한 영문 사례 다섯 편으로 연결�
     expect(pdf).toContain(`/URI (https://whitehyun.com${path})`)
   }
   await page.goto('/en/cv/')
-  const cases = page.getByRole('link', { name: /^Case study/ })
+  const cases = page.locator('.english-resume a[href^="/en/experience/"]')
   await expect(cases).toHaveCount(urls.length)
   for (const [index, path] of urls.entries()) {
     await expect(cases.nth(index)).toHaveAttribute('href', path)

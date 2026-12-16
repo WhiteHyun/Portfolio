@@ -40,16 +40,19 @@
 }
 .english-resume h3 { font-size: 1.05em; }
 .english-resume ul { padding-left: 1.15em; }
+.english-resume li { text-wrap: pretty; }
 .english-resume .resume-line + ul { margin-top: 0.4em; }
 .english-resume li + li, .english-resume .resume-line + .resume-line { margin-top: 0.45em; }
 .english-resume .resume-line span { white-space: nowrap; color: var(--text-muted); font-size: 0.94em; }
 @media print {
-  .english-resume { font-size: 9.9pt; line-height: 1.39; font-variant-ligatures: none; }
+  .english-resume { font-size: 10.6pt; line-height: 1.43; font-variant-ligatures: none; }
   .english-resume nav { display: none; }
   .english-resume h1 { font-size: 21pt; line-height: 1.15; }
-  .english-resume h2 { margin: 1.15em 0 0.45em; font-size: 10pt; }
+  .english-resume h2 { margin: 1.35em 0 0.5em; font-size: 10.5pt; }
   .english-resume a { color: #124e92; white-space: nowrap; }
   .english-resume .contact-line { margin: 0.45em 0 0.85em; }
   .english-resume .contact-line a { color: inherit; }
-  .english-resume li + li, .english-resume .resume-line + .resume-line { margin-top: 0.25em; }
+  .english-resume li { text-wrap: balance; }
+  .english-resume li strong { white-space: nowrap; }
+  .english-resume li + li, .english-resume .resume-line + .resume-line { margin-top: 0.6em; }
 }
