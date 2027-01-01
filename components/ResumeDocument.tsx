@@ -108,6 +108,7 @@ export function ResumeDocument({ variant }: { variant: ResumeVariant }) {
             <li key={e.name}>
               <span className="cv-compact-main">
                 <span className="cv-compact-title">{e.name}</span> — {e.detail}
+                {e.note && <span className="cv-compact-note">{e.note}</span>}
               </span>
               <span className="cv-date">
                 {e.start} – {e.end}
