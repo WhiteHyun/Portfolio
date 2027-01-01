@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useState } from 'react'
 
 // 시스템 / 라이트 / 다크 전환. SEED 토큰은 <html data-seed-color-mode>로 모드를 고릅니다
 // (system | light-only | dark-only). 선택은 localStorage('theme')에 저장하고,
@@ -53,10 +53,27 @@ function apply(choice: ThemeChoice) {
   }
 }
 
+// hydration이 실패하면 React가 <html>을 다시 그리면서 인라인 스크립트가 단 속성을 지웁니다.
+// 그때만 화면에 그려지기 전에 같은 값을 되돌려 놓습니다.
+function restoreTheme() {
+  const { dataset } = document.documentElement
+  if (dataset.seedColorMode) return
+  let saved: string | null = null
+  try {
+    saved = localStorage.getItem(THEME_STORAGE_KEY)
+  } catch {}
+  dataset.seed = ''
+  dataset.seedColorMode = saved === 'system' ? 'system' : saved === 'light' ? 'light-only' : 'dark-only'
+  dataset.seedUserColorScheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+  dataset.seedPlatform = 'ios'
+}
+
 const english = { system: 'System', light: 'Light', dark: 'Dark' }
 
 export function ThemeToggle({ locale = 'ko' }: { locale?: 'en' | 'ko' }) {
   const [choice, setChoice] = useState<ThemeChoice>('dark')
+
+  useLayoutEffect(restoreTheme, [])
 
   useEffect(() => {
     try {

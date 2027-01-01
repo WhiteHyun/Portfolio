@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { GeistSans } from 'geist/font/sans'
 import { IconDownload } from '@tabler/icons-react'
 import { cvEn } from '../../../content/cv-en'
-import { languages } from '../../../content/resume'
+import { languages, resumeProjects, resumeTopics } from '../../../content/resume'
 import { getProjects } from '../../../lib/content'
 import { englishCasePath } from '../../../lib/case-studies'
 import { site } from '../../../lib/site'
@@ -13,13 +13,14 @@ const title = `${site.nameEn} — ${site.role} Resume`
 
 export const metadata: Metadata = {
   title: { absolute: title },
-  description: cvEn.intro,
+  description: cvEn.resumeIntro,
   alternates: { canonical: '/en/cv/', languages: { en: '/en/cv/', ko: '/resume/' } },
-  openGraph: { title, description: cvEn.intro, locale: 'en_US', url: '/en/cv/' },
+  openGraph: { title, description: cvEn.resumeIntro, locale: 'en_US', url: '/en/cv/' },
 }
 
 export default function CvEnPage() {
   const projects = getProjects()
+  const achievements = resumeTopics.map((topic) => cvEn.achievements.find((item) => item.topic === topic)!)
   const certificate = languages.find((item) => item.name === '일본어')?.proofUrl
   return (
     <article className={`english-resume ${GeistSans.className}`} lang="en">
@@ -36,7 +37,7 @@ export default function CvEnPage() {
           <a href={site.links.github}>github.com/{site.handle}</a>
           <a href={site.links.linkedin} rel="me">LinkedIn</a>
         </div>
-        <p>{cvEn.intro}</p>
+        <p>{cvEn.resumeIntro}</p>
       </header>
       <section>
         <h2>Work Experience</h2>
@@ -45,23 +46,22 @@ export default function CvEnPage() {
           <span>{cvEn.date}</span>
         </div>
         <ul>
-          {cvEn.achievements.map((item) => (
+          {achievements.map((item) => (
             <li key={item.topic}>
-              <Rich text={item.detail} />{' '}
-              <a href={englishCasePath(item.topic)} hrefLang="en" aria-label={`Case study · ${item.title}`}>Case study</a>
+              <strong><a href={englishCasePath(item.topic)} hrefLang="en">{item.label}</a></strong>
+              {' — '}<Rich text={item.brief} />
             </li>
           ))}
-          {cvEn.otherWork.map((item) => <li key={item}><Rich text={item} /></li>)}
         </ul>
       </section>
       <section>
         <h2>Selected Projects</h2>
         <ul>
-          {cvEn.projects.map(({ slug, detail }) => {
+          {resumeProjects.map(({ slug, en }) => {
             const project = projects.find((item) => item.slug === slug)!
             const url = project.links.find((link) => link.label === 'Website')?.href ?? project.links[0]?.href
             return (
-              <li key={slug}><strong><a href={url}>{project.title}</a></strong> — {detail}</li>
+              <li key={slug}><strong><a href={url}>{project.title}</a></strong> — {en}</li>
             )
           })}
         </ul>

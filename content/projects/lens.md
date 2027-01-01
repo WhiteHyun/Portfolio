@@ -24,6 +24,8 @@ Proxyman, Charles 같은 트래픽 디버깅 도구를 직접 만들었습니다
 - HTTPS MITM 캡처, Breakpoint, Map Local·Rewrite 룰
 - LiveKit WebRTC 흐름의 비트레이트·지터·손실 관측
 - CloudKit으로 룰과 저장 요청을 다른 사용자와 공유
+- Team Space에서 Mock API와 저장한 요청을 팀원과 함께 편집 (1.10)
+- 두 요청을 나란히 놓고 차이만 비교 (1.12)
 
 ## 기술적 질문
 

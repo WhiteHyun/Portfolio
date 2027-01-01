@@ -49,7 +49,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body>
-        <SiteFrame>{children}</SiteFrame>
+        <SiteFrame year={new Date().getFullYear()}>{children}</SiteFrame>
       </body>
     </html>
   )
