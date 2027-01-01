@@ -3,6 +3,7 @@
 export const cvEn = {
   intro: 'I work on checkout at PassOrder, a Korean coffee ordering app. When a bug is hard to reproduce, I use Lens, a macOS proxy I built to control what the app gets back from the server.',
   resumeIntro: 'I build checkout and payment features at PassOrder, a coffee ordering app. I also built Lens, a macOS proxy for reproducing network bugs.',
+  relocation: 'Seoul, South Korea · Open to relocation · Visa sponsorship required',
   company: 'Paytalab',
   product: 'PassOrder',
   date: 'Dec 2024 – Present',
@@ -47,6 +48,10 @@ export const cvEn = {
       detail: 'Integrated a SwiftUI card scanner into three UIKit payment flows. Packaged Vision OCR and Luhn validation in a reusable TCA module.',
     },
   ],
+  aiWorkflow: {
+    label: 'AI code review',
+    brief: 'Analyzed how the iOS team responded to AI review comments, then rewrote the review prompts to cut false positives and flag only issues backed by the diff.',
+  },
   skills: [
     ['iOS and macOS', 'Swift, Swift Concurrency, UIKit, SwiftUI, TCA, RxSwift, SwiftNIO'],
     ['Build and release', 'Tuist, Fastlane, GitHub Actions, TestFlight, Firebase App Distribution'],
