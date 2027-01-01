@@ -97,6 +97,16 @@ test('경력기술서·영문 CV·이력서 버전 페이지가 열린다', asyn
   await expect(page.locator('.cv-item-title').first()).toContainText('디저트 추천')
 })
 
+test('한글 이력서는 군 복무 설명을 포함해 A4 한 장으로 인쇄된다', async ({ page }) => {
+  for (const path of ['/resume/', '/resume/platform/', '/resume/product/']) {
+    await page.goto(path)
+    await expect(page.getByText(/군 복무/)).toBeVisible()
+    await page.evaluate(() => document.fonts.ready)
+    const pdf = await page.pdf({ preferCSSPageSize: true })
+    expect(pdf.toString('latin1').match(/\/Type\s*\/Page\b/g), path).toHaveLength(1)
+  }
+})
+
 test('본문 이미지는 원본을 새 탭으로 여는 링크로 감싸진다', async ({ page }) => {
   await page.goto('/experience/passorder/release-pipeline/')
   const link = page.locator('figure.zoomable a').first()

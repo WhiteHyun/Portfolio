@@ -1047,7 +1047,7 @@ h3 {
   }
 
   .cv:not(.career) {
-    --cv-gap: 1.3rem;
+    --cv-gap: 1.05rem;
     font-size: 11pt;
   }
 
@@ -1086,7 +1086,7 @@ h3 {
 
   .cv-item {
     text-wrap: balance;
-    margin-top: 0.8rem;
+    margin-top: 0.6rem;
     break-inside: avoid;
   }
 
