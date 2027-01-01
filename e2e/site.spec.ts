@@ -82,6 +82,34 @@ test('테마 토글로 다크를 고르면 새로고침 후에도 유지된다',
   await expect(page.locator('html')).toHaveAttribute('data-seed-color-mode', 'system')
 })
 
+test('해가 바뀌어도 정적 HTML과 화면의 글자가 어긋나지 않는다', async ({ page }) => {
+  const errors: string[] = []
+  // React #418 중 텍스트 불일치만 봅니다. 캐시된 스크립트가 일찍 실행될 때 드물게 나는 HTML 불일치는 다음 테스트가 다룹니다.
+  page.on('pageerror', (error) => {
+    if (error.message.includes('args[]=text')) errors.push(error.message)
+  })
+  await page.clock.setFixedTime(new Date('2031-01-02'))
+  for (const path of ['/', '/ko/', '/resume/', '/projects/', '/experience/passorder/']) {
+    await page.goto(path)
+    await page.waitForLoadState('networkidle')
+  }
+  expect(errors).toEqual([])
+})
+
+test('hydration이 실패해도 고른 테마가 유지된다', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', (error) => errors.push(error.message))
+  await page.addInitScript(() => localStorage.setItem('theme', 'light'))
+  await page.route('**/resume/', async (route) => {
+    const response = await route.fetch()
+    await route.fulfill({ response, body: (await response.text()).replace('>Email</a>', '>Mail</a>') })
+  })
+  await page.goto('/resume/')
+  await expect.poll(() => errors.length).toBeGreaterThan(0)
+  await expect(page.locator('html')).toHaveAttribute('data-seed-color-mode', 'light-only')
+  await expect(page.locator('html')).toHaveAttribute('data-seed', '')
+})
+
 test('경력기술서·영문 CV·이력서 버전 페이지가 열린다', async ({ page }) => {
   await page.goto('/career/')
   for (const name of [/TCA 테스트 환경/, /장바구니 할인 규칙/, /인증 세션 Gate/, /배포 파이프라인/, /카드 OCR/]) {

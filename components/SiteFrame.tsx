@@ -6,7 +6,8 @@ import { useEffect } from 'react'
 import { site } from '../lib/site'
 import { ThemeToggle } from './ThemeToggle'
 
-export function SiteFrame({ children }: { children: React.ReactNode }) {
+// year는 빌드할 때 정해진 값을 받습니다. 여기서 new Date()를 쓰면 해가 바뀐 뒤 정적 HTML과 달라져 hydration이 깨집니다.
+export function SiteFrame({ year, children }: { year: number; children: React.ReactNode }) {
   const path = usePathname()
   const home = path === '/' || path === '/ko/' || path === '/ko'
   const en = path === '/' || path.startsWith('/en/')
@@ -35,7 +36,7 @@ export function SiteFrame({ children }: { children: React.ReactNode }) {
       <main id="main" className={home ? undefined : 'site-main'}>{children}</main>
       {!home && (
         <footer className="site-footer">
-          <span>© {new Date().getFullYear()} {site.nameEn}</span>
+          <span>© {year} {site.nameEn}</span>
           <span className="site-footer-links">
             <a href={`mailto:${site.email}`}>Email</a>
             <a href={site.links.github}>GitHub</a>
