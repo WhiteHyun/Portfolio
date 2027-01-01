@@ -64,8 +64,8 @@ export const resumeTopics = ['auth-session', 'card-ocr', 'cart-rules', 'test-rel
 export const resumeProjects = [
   {
     slug: 'lens',
-    ko: 'SwiftNIO로 macOS 프록시를 만들어 패스오더의 토큰 갱신 경합 재현',
-    en: 'Built a SwiftNIO proxy for macOS to reproduce a token refresh race at PassOrder.',
+    ko: 'SwiftNIO로 만든 macOS 프록시. 패스오더에서 서버 개발이 끝나기 전에 API 응답을 만들어 화면 확인',
+    en: 'Built a SwiftNIO proxy for macOS and used it at PassOrder to check screens before the API was ready.',
   },
   {
     slug: 'jlpt-plus',
@@ -83,19 +83,19 @@ export const resumeVariants: ResumeVariant[] = [
   {
     slug: 'default',
     label: '기본',
-    intro: '패스오더에서 주문과 결제를 개발합니다. 재현하기 어려운 오류를 추적하려고 macOS 프록시 Lens를 만들었습니다.',
+    intro: '2024년 12월부터 패스오더 iOS 앱의 주문·결제 기능을 개발하고 있습니다. 개인 프로젝트로 만든 macOS 네트워크 디버깅 앱 Lens를 업무에도 쓰고 있습니다.',
     highlights: resumeTopics,
   },
   {
     slug: 'platform',
     label: '플랫폼·아키텍처',
-    intro: '패스오더 iOS 앱의 인증 로직을 통합하고, 팀이 함께 쓰는 테스트와 배포 환경을 개선합니다.',
+    intro: '패스오더 iOS 앱을 개발하면서 인증 세션 처리와 테스트 환경을 고치고, App Store 심사 제출과 테스트 배포를 자동화했습니다.',
     highlights: ['auth-session', 'test-reliability', 'release-pipeline', 'cart-rules', 'AI 기반 개발 워크플로 설계'],
   },
   {
     slug: 'product',
     label: '제품·기능 개발',
-    intro: '패스오더에서 메뉴 추천부터 카드 결제까지 개발하고, 사용자 행동을 분석할 수 있도록 이벤트를 설계합니다.',
+    intro: '패스오더 iOS 앱에서 메뉴 추천, 장바구니, 카드 스캔 기능을 개발했습니다. 기능을 낼 때 필요한 사용자 행동 이벤트도 함께 설계합니다.',
     highlights: ['cart-rules', 'card-ocr', '실험 데이터 누락 원인 분석과 팀 가이드 작성', 'auth-session', 'test-reliability'],
   },
 ]
@@ -113,7 +113,7 @@ export const experiences: Experience[] = [
         title: '실패해도 통과하던 TCA 테스트 환경 복구',
         topic: 'test-reliability',
         label: '테스트 신뢰성',
-        brief: 'Swift Testing에서 TCA 테스트 실패가 누락되는 문제를 해결하고 **테스트 28개** 수정',
+        brief: 'TCA 테스트가 실패해도 통과로 표시되던 Staging 설정을 고치고, 가려져 있던 오류가 드러난 **테스트 28개** 수정',
         points: [
           '기대값을 일부러 틀리게 바꿔도 테스트가 통과하는 현상을 재현하고, Staging 구성에서 Swift Testing을 감지하지 못하는 원인을 추적',
           'Tuist 테스트 타깃에 지원 모듈을 연결해 같은 테스트가 실패하는지 확인하고, 검증 강도를 유지하며 결제수단·신고 테스트 **28개**의 누락된 액션과 기대값 수정',
@@ -123,7 +123,7 @@ export const experiences: Experience[] = [
         title: '디저트 추천을 추가하며 장바구니 할인 규칙 보존',
         topic: 'cart-rules',
         label: '디저트 추천',
-        brief: '장바구니 할인·옵션 규칙을 특성화 테스트로 기록하고 **세 가지 담기 경로**에 공통 적용',
+        brief: '기존 할인·옵션 규칙을 테스트로 먼저 고정하고, 메뉴 상세와 추천 영역 등 **세 가지 담기 경로**가 같은 로직을 쓰도록 통합',
         points: [
           '할인 수량 분할과 동일 옵션 병합을 특성화 테스트로 기록한 뒤 메뉴 상세·메뉴판 추천·장바구니 추천 **세 경로**에서 쓰는 공통 로직으로 추출',
           '추천 메뉴 노출과 탭 이벤트를 계측하고, 담기 직전에 프로모션이 바뀌면 가격을 다시 확인하도록 구현',
@@ -133,7 +133,7 @@ export const experiences: Experience[] = [
         title: '인증 세션 Gate 도입과 로그아웃 회귀 대응',
         topic: 'auth-session',
         label: '토큰 갱신',
-        brief: 'Swift actor로 두 네트워크 계층의 중복 갱신을 방지. 주간 인가 실패가 재배포 직전 **394건**에서 **9주 차 42건**으로 감소',
+        brief: '두 네트워크 계층이 따로 하던 토큰 갱신을 Swift actor 하나로 통합. 주간 인가 실패가 재배포 직전 **394건**에서 **9주 차 42건**으로 감소',
         points: [
           '기존 APIClient와 신규 Networker가 하나의 Swift actor를 거치도록 설계해 동시 요청이 같은 토큰 갱신 작업을 공유',
           '로그인이 풀리는 문제로 첫 배포를 되돌린 뒤 세션 판별 기준을 통일하고 회귀 테스트 추가. 주간 인가 실패는 재배포 직전 **394건**에서 **9주 차 42건**으로 감소',
@@ -143,17 +143,18 @@ export const experiences: Experience[] = [
         title: 'iOS 배포 파이프라인 자동화',
         topic: 'release-pipeline',
         label: '배포 자동화',
-        brief: 'Fastlane을 GitHub Actions로 옮겨 App Store 심사 제출과 **테스트 환경 3곳** 배포 자동화',
+        brief: 'App Store 심사 제출과 테스트 배포를 GitHub Actions로 자동화. 2026년 3~12월 배포 **130건**(릴리즈 46건, 테스트 84건) 처리',
         points: [
-          '개발자 Mac에서 돌리던 Fastlane을 GitHub Actions로 옮겨 같은 커밋으로 App Store 심사 제출과 **세 테스트 환경** 배포를 자동화',
+          '개발자 Mac에서 돌리던 Fastlane을 GitHub Actions로 옮겨 main 머지 후 App Store 심사 제출과 테스트 환경 배포가 이어지도록 구성. 2026년 3~12월 배포 **130건** 처리',
           '환경별 Bundle ID를 분리해 한 기기에서 여러 버전을 비교할 수 있게 하고, 진행 상황을 Slack으로 공유',
+          '빌드와 업로드를 다른 러너로 나눠, 업로드하는 동안 다음 빌드가 기다리지 않도록 개선',
         ],
       },
       {
         title: 'UIKit 결제 흐름에 SwiftUI 카드 OCR 점진 도입',
         topic: 'card-ocr',
         label: '카드 스캔',
-        brief: 'Vision OCR과 Luhn 검증을 SwiftUI 모듈로 만들어 **UIKit 결제 경로 3곳**에 적용',
+        brief: 'Vision으로 카드 번호를 읽고 Luhn으로 검증하는 SwiftUI 모듈을 만들어 **UIKit 결제 화면 3곳**에 적용',
         points: [
           '원모듈에서 마이크로 피처 아키텍처로 떼어 내는 과정에서 카드 OCR을 독립 Feature 모듈(TCA)로 분리, 로깅은 Protocol로 주입해 양방향 의존을 피함',
           'Vision 인식과 Luhn 검증을 SwiftUI로 만들고 UIHostingController로 기존 UIKit 결제 흐름에 붙여, 기존 코드 수정을 최소화하며 **3개 진입점**에 같은 모듈 적용',
@@ -162,13 +163,13 @@ export const experiences: Experience[] = [
       {
         title: '실험 데이터 누락 원인 분석과 팀 가이드 작성',
         label: '실험 데이터',
-        brief: 'A/B 실험군 누락 원인을 Google Analytics 설정에서 찾아 팀의 실험 전 점검 절차 문서화',
+        brief: 'A/B 테스트 보고서에 실험군이 보이지 않던 원인을 Google Analytics 설정에서 찾고, 등록 절차를 팀 문서로 작성',
         points: ['재주문 A/B 테스트에서 실험군이 보이지 않는 원인을 GA 맞춤 측정기준 설정에서 찾아, 다음 실험 전에 팀이 확인할 등록 절차를 문서화'],
       },
       {
         title: 'AI 기반 개발 워크플로 설계',
         label: '개발 자동화',
-        brief: 'AI로 요구사항 정리와 코드 리뷰를 자동화하고 iOS·Android 팀에 공통 도구 배포',
+        brief: '기획서와 Figma로 설계 문서를 만들고 구현 후 코드 리뷰까지 실행하는 AI 워크플로를 만들어 iOS·Android 팀에 배포',
         points: [
           '기획서·Figma·API 스펙에서 요구사항과 Feature 설계 문서를 만들고, 구현 후 코드 리뷰·크래시 리스크·완성도를 병렬 검증해 PR과 Jira를 동기화',
           'iOS·Android 레포에 같은 인터페이스로 배포해 앱 파트 전체가 사용',

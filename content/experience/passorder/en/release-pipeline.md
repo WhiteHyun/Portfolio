@@ -1,8 +1,8 @@
 ---
-period: February to March 2026
+period: February to December 2026
 role: Separated the app environments and built the release workflows
 stack: [GitHub Actions, Fastlane, TestFlight, Firebase App Distribution]
-result: A merge to main now submits the iOS app for review and distributes three test builds from the same commit.
+result: Automated App Store submissions and test builds. The pipeline handled 130 deployments from March to December 2026.
 ---
 
 ## A staging build that took two developers
@@ -33,3 +33,11 @@ The workflow posts progress in a single Slack thread. I later switched to timest
 For version 2.161.0, the workflow started at 7:08 and finished at 8:35. The runner spent 87 minutes on submission and distribution. Developers could keep working on their own branches throughout that time.
 
 Testers could compare builds from the same revision on one phone. They also needed fewer follow-up requests to get a different environment.
+
+From the first live run on March 23 through December 28, the pipeline handled 46 releases and 84 on-demand test builds. On-demand builds were counted from July.
+
+## Freeing the build machine during uploads
+
+The build machine stayed busy while each build uploaded, so the next build had to wait. On December 23, I moved uploads to a separate runner. I also removed the unused Develop distribution and the TestFlight upload. A release now goes to App Store review, then to Staging and Pre-Production through Firebase.
+
+The median time an on-demand build held the build machine fell from 20 minutes 50 seconds (five builds) to 11 minutes 36 seconds (three builds). The second sample is small, and dropping the TestFlight upload accounts for some of the difference.

@@ -35,9 +35,9 @@ export const cvEn = {
     {
       topic: 'release-pipeline',
       label: 'Releases',
-      brief: 'Automated App Store submissions and distribution to **three test environments** with Fastlane and GitHub Actions.',
+      brief: 'Automated App Store submissions and test builds with GitHub Actions and Fastlane. The pipeline handled **130 deployments** from March to December 2026.',
       title: 'Moving iOS releases off developers’ Macs',
-      detail: 'Moved Fastlane to GitHub Actions so the team could submit to the App Store and distribute builds to **three test environments** from the same commit.',
+      detail: 'Moved Fastlane to GitHub Actions so a merge to main submits the app for review and distributes test builds. It handled **130 deployments** from March to December 2026: 46 releases and 84 on-demand test builds.',
     },
     {
       topic: 'card-ocr',
