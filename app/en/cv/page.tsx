@@ -37,6 +37,7 @@ export default function CvEnPage() {
           <a href={site.links.github}>github.com/{site.handle}</a>
           <a href={site.links.linkedin} rel="me">LinkedIn</a>
         </div>
+        <p>{cvEn.relocation}</p>
         <p>{cvEn.resumeIntro}</p>
       </header>
       <section>
@@ -52,6 +53,7 @@ export default function CvEnPage() {
               {' — '}<Rich text={item.brief} />
             </li>
           ))}
+          <li><strong>{cvEn.aiWorkflow.label}</strong> — {cvEn.aiWorkflow.brief}</li>
         </ul>
       </section>
       <section>

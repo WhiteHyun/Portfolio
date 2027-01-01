@@ -65,7 +65,7 @@ export const resumeProjects = [
   {
     slug: 'lens',
     ko: 'SwiftNIO로 만든 macOS 프록시. 패스오더에서 서버 개발이 끝나기 전에 API 응답을 만들어 화면 확인',
-    en: 'Built a SwiftNIO proxy for macOS and used it at PassOrder to check screens before the API was ready.',
+    en: 'Built a SwiftNIO proxy for macOS that lets AI agents inspect and mock app traffic over MCP, with secrets redacted by default.',
   },
   {
     slug: 'jlpt-plus',
@@ -90,7 +90,7 @@ export const resumeVariants: ResumeVariant[] = [
     slug: 'platform',
     label: '플랫폼·아키텍처',
     intro: '패스오더 iOS 앱을 개발하면서 인증 세션 처리와 테스트 환경을 고치고, App Store 심사 제출과 테스트 배포를 자동화했습니다.',
-    highlights: ['auth-session', 'test-reliability', 'release-pipeline', 'cart-rules', 'AI 기반 개발 워크플로 설계'],
+    highlights: ['auth-session', 'test-reliability', 'release-pipeline', 'cart-rules', 'AI 코드 리뷰와 개발 워크플로 개선'],
   },
   {
     slug: 'product',
@@ -167,12 +167,12 @@ export const experiences: Experience[] = [
         points: ['재주문 A/B 테스트에서 실험군이 보이지 않는 원인을 GA 맞춤 측정기준 설정에서 찾아, 다음 실험 전에 팀이 확인할 등록 절차를 문서화'],
       },
       {
-        title: 'AI 기반 개발 워크플로 설계',
+        title: 'AI 코드 리뷰와 개발 워크플로 개선',
         label: '개발 자동화',
-        brief: '기획서와 Figma로 설계 문서를 만들고 구현 후 코드 리뷰까지 실행하는 AI 워크플로를 만들어 iOS·Android 팀에 배포',
+        brief: '팀이 무시하거나 바로잡은 AI 리뷰 지적을 분석해 iOS 리뷰 프롬프트를 고치고, 팀 AI 워크플로의 iOS 설정과 Jira 연동을 담당',
         points: [
-          '기획서·Figma·API 스펙에서 요구사항과 Feature 설계 문서를 만들고, 구현 후 코드 리뷰·크래시 리스크·완성도를 병렬 검증해 PR과 Jira를 동기화',
-          'iOS·Android 레포에 같은 인터페이스로 배포해 앱 파트 전체가 사용',
+          '실제 PR 리뷰에서 팀이 무시하거나 바로잡은 지적을 분석해, AI가 변경된 코드에 근거한 문제만 지적하도록 리뷰 기준을 수정',
+          '기획서·Figma에서 설계 문서를 만들고 구현 후 검증까지 이어지는 팀 워크플로의 iOS 설정을 구성하고 Jira 티켓을 연동',
         ],
       },
     ],

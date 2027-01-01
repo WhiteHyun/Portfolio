@@ -177,13 +177,14 @@ for (const [path, title, first, cart] of [
 
 const topics = ['auth-session', 'card-ocr', 'cart-rules', 'test-reliability', 'release-pipeline']
 
-test('한영 이력서에 대표 성과 다섯 개와 프로젝트 세 개가 보인다', async ({ page }) => {
+test('한영 이력서에 대표 성과와 프로젝트 세 개가 보인다', async ({ page }) => {
   for (const path of ['/resume/', '/resume/platform/', '/resume/product/', '/en/cv/']) {
     await page.goto(path)
     const en = path === '/en/cv/'
     const achievements = page.locator(en ? '.english-resume .resume-line + ul li' : '.cv-item')
     const projects = page.getByRole('heading', { name: /Projects/, level: 2 }).locator('..').locator('li')
-    await expect(achievements).toHaveCount(5)
+    // 영문은 사례 다섯 개에 AI 코드 리뷰 한 줄이 더 있습니다.
+    await expect(achievements).toHaveCount(en ? 6 : 5)
     await expect(projects).toHaveCount(3)
     await expect(projects).toContainText(['Lens', 'JLPT+', 'Flip Clock'])
     await expect(page.getByRole('article')).not.toContainText('Case study')
